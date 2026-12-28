@@ -1,6 +1,7 @@
-import { pickDefaultDate, isWanted } from "./logic.js";
+import { pickDefaultDate, isWanted, isInBali } from "./logic.js";
 import { loadList, saveList } from "./list.js";
 import { renderProducts, renderRows, productRow, summaryHtml, filterSheet, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
+import { renderNearby, renderList, openStore, updateCounts, foldMap } from "./nearby-view.js";
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -9,7 +10,7 @@ let storage = null;
 try { storage = window.localStorage; } catch { /* 瀏覽器封鎖儲存時，清單只留在這次開啟 */ }
 
 const state = {
-  tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null,
+  tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null, openStore: null, mapHidden: false,
   list: loadList(storage), products: [], stores: [], avoidList: [],
   filters: { ...DEFAULT_FILTERS }, search: "", rate: 0.00179,
 };
@@ -27,7 +28,7 @@ function toast(text) {
 function render() {
   document.querySelectorAll("[data-tab]").forEach((b) => (b.dataset.tab === state.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   if (state.tab === "products") renderProducts(view, state);
-  else view.innerHTML = '<p class="empty">附近可買</p>';
+  else renderNearby(view, state, actions);
 }
 
 // 勾選後只換掉那一列，畫面不會跳動
@@ -42,6 +43,7 @@ function refresh(id) {
     row.replaceWith(next);
     if (action) next.querySelector(`[data-action="${action}"]`)?.focus({ preventScroll: true });
   });
+  if (state.tab === "nearby") updateCounts(view, state);
   const sum = $("#summary");
   if (sum) sum.innerHTML = summaryHtml(state);
   if (sheetHtml) $("#sheetBody").innerHTML = sheetHtml();
@@ -50,7 +52,23 @@ function refresh(id) {
 const actions = {
   setBought(id, on) { on ? (state.list.bought[id] = true) : delete state.list.bought[id]; refresh(id); },
   setWant(id, qty) { qty > 0 ? (state.list.want[id] = qty) : delete state.list.want[id]; refresh(id); },
+  selectStore(id) { state.openStore = id; openStore(view, state, true); },
 };
+
+function locate() {
+  const say = (text) => { const g = $("#geo"); if (g) g.textContent = text; };
+  const fail = () => say("無法取得位置。請確認手機有開定位並允許這個網頁使用，或先用日期看。");
+  if (!navigator.geolocation) return fail();
+  say("定位中…");
+  navigator.geolocation.getCurrentPosition(({ coords }) => {
+    const pos = { lat: coords.latitude, lng: coords.longitude };
+    if (state.tab !== "nearby") return;
+    if (!isInBali(pos)) return say("你目前不在峇里島，先用日期看要去的店。");
+    state.pos = pos;
+    say("由近到遠，距離是直線距離。");
+    renderList(view, state);
+  }, fail, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
 
 function openSheet(html) {
   opener = document.activeElement;
@@ -85,11 +103,12 @@ function exportCsv() {
 }
 
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-tab],[data-filter],[data-action]");
+  const el = e.target.closest("[data-tab],[data-filter],[data-date],[data-action]");
   if (!el) return;
   const d = el.dataset;
   if (d.tab) { state.tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.filter) { state.filters[d.filter] = d.value; render(); $("#sheetBody").innerHTML = sheetHtml(); return; }
+  if (d.date) { state.date = d.date; state.pos = null; $("#geo").textContent = ""; renderList(view, state); return; }
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
   ({
@@ -102,6 +121,11 @@ document.addEventListener("click", (e) => {
     more: () => openSheet(() => moreSheet(state)),
     "reset-filter": () => { state.filters = { ...DEFAULT_FILTERS }; render(); $("#sheetBody").innerHTML = sheetHtml(); },
     close: closeSheet,
+    locate,
+    store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state); },
+    "show-all": () => { state.showAll = true; renderList(view, state); },
+    "show-wanted": () => { state.showAll = false; renderList(view, state); },
+    "toggle-map": () => { state.mapHidden = !state.mapHidden; foldMap(view, state); },
     csv: exportCsv,
     print: () => print(),
     clear: () => { if (confirm("確定清除所有「想買」和「買到」的勾選？")) { state.list = { want: {}, bought: {} }; saveList(storage, state.list); render(); toast("已清除"); } },

@@ -44,3 +44,9 @@ export function sortByDistance(stores, pos) {
 export const isInBali = (pos) => pos.lat > -8.9 && pos.lat < -8 && pos.lng > 114.4 && pos.lng < 115.8;
 
 export const showPerishableTip = (product, date) => product.perishable && date >= "2027-01-04" && date <= "2027-01-05";
+
+export function isOpenAt(store, now) {
+  if (!store.hours) return null;
+  const t = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+  return store.hours[0] <= t && t < store.hours[1];
+}
