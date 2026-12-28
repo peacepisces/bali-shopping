@@ -60,10 +60,9 @@ function storeCard(item, state) {
 
 export function renderNearby(root, state, actions) {
   map?.destroy();
-  root.innerHTML = `<div class="bar days"><button type="button" class="btn" data-action="locate">📍 我附近</button>
-    ${DAYS.map((d) => `<button type="button" class="btn day" data-date="${d.date}"><span>${d.label}（${d.week}）</span><small>${d.place}</small></button>`).join("")}</div>
+  root.innerHTML = `<div class="bar days" role="group" aria-label="選日期">${DAYS.map((d) => `<button type="button" class="btn day" data-date="${d.date}"><span>${d.label}</span><small>週${d.week}</small><small>${d.place}</small></button>`).join("")}</div>
     <p id="geo" role="status"></p><div id="mapBox"><div id="map"></div></div>
-    <div class="map-foot"><span class="muted" id="mapNote">圖示代表店的種類，點一下看能買什麼。疊在一起會先放大。</span><button type="button" class="btn" data-action="toggle-map"></button></div>
+    <div class="map-foot"><button type="button" class="btn" data-action="locate">📍 找我附近的店</button><button type="button" class="btn" data-action="toggle-map"></button></div><p class="muted" id="mapNote">圖示代表店的種類，點一下看能買什麼。疊在一起會先放大。</p>
     <div id="nearList"></div>`;
   map = createMap(root.querySelector("#map"), actions.selectStore, (ok) => {
     const note = root.querySelector("#mapNote");
@@ -71,7 +70,6 @@ export function renderNearby(root, state, actions) {
   });
   foldMap(root, state);
   renderList(root, state);
-  root.querySelector(".day[aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest" });
 }
 
 export function foldMap(root, state) {
