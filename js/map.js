@@ -1,5 +1,5 @@
 // 地圖載不出來時所有方法都不做事，清單照常使用
-const NOOP = { setStores() {}, setCounts() {}, setPosition() {}, select() {}, reopen() {}, destroy() {} };
+const NOOP = { setStores() {}, setStates() {}, setPosition() {}, select() {}, reopen() {}, destroy() {} };
 
 export function createMap(el, onSelect, onStatus) {
   const L = window.L;
@@ -26,31 +26,29 @@ export function createMap(el, onSelect, onStatus) {
       if (map.getZoom() <= before) map.setView(pin.marker.getLatLng(), before + 1, { animate: false });
     } else onSelect(pin.id);
   };
-  const icon = (id, count, on) => L.divIcon({ className: "pin-wrap", iconSize: [44, 44], html: `<span class="pin ${count ? "" : "zero"} ${on ? "on" : ""}" data-pin="${id}">${count}</span>` });
-  const draw = (pin, count, on) => {
-    pin.count = count;
-    pin.on = on;
-    pin.marker.setIcon(icon(pin.id, count, on)).setZIndexOffset(on ? 1000 : count * 10);
-  };
+  const icon = (pin) => L.divIcon({ className: "pin-wrap", iconSize: [44, 44], html: `<span class="pin ${pin.active ? "" : "quiet"} ${pin.on ? "on" : ""}" data-pin="${pin.id}">${pin.icon}</span>` });
+  const draw = (pin) => pin.marker.setIcon(icon(pin)).setZIndexOffset(pin.on ? 1000 : pin.active ? 100 : 0);
   return {
     setStores(items, points) {
       pins.forEach((p) => p.marker.remove());
       pins = new Map();
-      for (const { store, count } of items) {
+      for (const { store, active } of items) {
         if (store.lat === null) continue;
-        const marker = L.marker([store.lat, store.lng], { icon: icon(store.id, count, false), title: store.name, alt: `${store.name}，${count} 項想買` }).addTo(map).on("click", () => tap(pins.get(store.id)));
-        pins.set(store.id, { id: store.id, marker, count, on: false });
+        const pin = { id: store.id, icon: store.icon, active, on: false };
+        pin.marker = L.marker([store.lat, store.lng], { icon: icon(pin), title: store.name, alt: store.name }).addTo(map).on("click", () => tap(pin));
+        draw(pin);
+        pins.set(store.id, pin);
       }
       focus = points;
       fit(focus, 16);
     },
-    setCounts(counts) { pins.forEach((p) => { if (p.count !== counts[p.id]) draw(p, counts[p.id], p.on); }); },
+    setStates(active) { pins.forEach((p) => { if (p.active !== active[p.id]) { p.active = active[p.id]; draw(p); } }); },
     setPosition(pos) {
       me?.remove();
       me = pos ? L.circleMarker([pos.lat, pos.lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#2b7de9", fillOpacity: 1 }).addTo(map) : null;
     },
     select(id) {
-      pins.forEach((p) => { if (p.on !== (p.id === id)) draw(p, p.count, p.id === id); });
+      pins.forEach((p) => { if (p.on !== (p.id === id)) { p.on = p.id === id; draw(p); } });
       if (pins.has(id)) map.panTo(pins.get(id).marker.getLatLng(), { animate: false });
     },
     reopen() { map.invalidateSize({ animate: false }); fit(focus, 16); },

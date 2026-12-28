@@ -1,3 +1,4 @@
+export const VERSION = "v1.1"; // 要和 CHANGELOG.md 最上面那一版相同
 // 每天可以逛街的地區與時段（依行程空檔）
 export const DAYS = [
   { date: "2026-12-30", label: "12/30", week: "三", place: "長谷", slots: [{ area: "canggu", from: "17:30", to: "24:00" }] },

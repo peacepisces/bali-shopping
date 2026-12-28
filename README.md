@@ -9,3 +9,5 @@
 改完推上 `main`，網站幾分鐘後更新。換掉同名圖片時，把 `sw.js` 的 `VERSION` 加 1。
 
 地圖：Leaflet、© OpenStreetMap 貢獻者。
+
+每次改版：更新 `CHANGELOG.md` 和 `js/trip.js` 的 `VERSION`，並加上同名標籤（例如 `git tag v1.2`）。

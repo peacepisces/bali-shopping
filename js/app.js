@@ -1,7 +1,7 @@
 import { pickDefaultDate, isWanted, isInBali } from "./logic.js";
 import { loadList, saveList } from "./list.js";
-import { renderProducts, renderRows, productRow, summaryHtml, filterSheet, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
-import { renderNearby, renderList, openStore, updateCounts, foldMap } from "./nearby-view.js";
+import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
+import { renderNearby, renderList, openStore, updateStats, foldMap } from "./nearby-view.js";
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -45,7 +45,8 @@ function refresh(id) {
     row.replaceWith(next);
     if (action) next.querySelector(`[data-action="${action}"]`)?.focus({ preventScroll: true });
   });
-  if (state.tab === "nearby") updateCounts(view, state);
+  if (state.tab === "nearby") updateStats(view, state);
+  else updateTierCounts(view, state);
   const sum = $("#summary");
   if (sum) sum.innerHTML = summaryHtml(state);
   if (sheetHtml) $("#sheetBody").innerHTML = sheetHtml();
@@ -111,7 +112,7 @@ document.addEventListener("click", (e) => {
   if (!el) return;
   const d = el.dataset;
   if (d.tab) { locating++; state.tab = d.tab; render(); scrollTo(0, 0); return; }
-  if (d.filter) { state.filters[d.filter] = d.value; render(); $("#sheetBody").innerHTML = sheetHtml(); return; }
+  if (d.filter) { state.filters[d.filter] = d.value; renderRows(view, state); el.scrollIntoView({ inline: "nearest", block: "nearest" }); return; }
   if (d.date) { locating++; state.date = d.date; state.pos = null; state.openStore = null; $("#geo").textContent = ""; renderList(view, state); return; }
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
@@ -121,9 +122,8 @@ document.addEventListener("click", (e) => {
     want: () => actions.setWant(id, qty ? 0 : 1),
     plus: () => actions.setWant(id, (qty || 1) + 1),
     less: () => actions.setWant(id, Math.max(1, (qty || 1) - 1)),
-    filter: () => openSheet(() => filterSheet(state)),
+    "to-filters": () => scrollTo({ top: 0, behavior: "smooth" }),
     more: () => openSheet(() => moreSheet(state)),
-    "reset-filter": () => { state.filters = { ...DEFAULT_FILTERS }; render(); $("#sheetBody").innerHTML = sheetHtml(); },
     close: closeSheet,
     locate,
     store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state); },
@@ -137,6 +137,7 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("input", (e) => {
+  if (e.target.id === "sort") { state.filters.sort = e.target.value; renderRows(view, state); }
   if (e.target.id === "search") { state.search = e.target.value; renderRows(view, state); }
   if (e.target.id === "idr" || e.target.id === "rate") {
     if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) s.innerHTML = summaryHtml(state); }

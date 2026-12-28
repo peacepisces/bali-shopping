@@ -24,9 +24,11 @@ export function productsForStore(store, products, list, showAll) {
   return { confirmed: pick(store.confirmed), maybe: pick(store.maybe.filter((id) => !store.confirmed.includes(id))) };
 }
 
-export function wantedCount(store, products, list) {
+// listed：必買清單裡有沒有這家的商品；sure、maybe：還沒買到的想買商品數
+export function storeStats(store, products, list) {
   const { confirmed, maybe } = productsForStore(store, products, list, false);
-  return [...confirmed, ...maybe].filter((p) => !list.bought[p.id]).length;
+  const left = (ps) => ps.filter((p) => !list.bought[p.id]).length;
+  return { listed: store.confirmed.length + store.maybe.length > 0, wanted: confirmed.length + maybe.length, sure: left(confirmed), maybe: left(maybe) };
 }
 
 export function distanceMeters(a, b) {

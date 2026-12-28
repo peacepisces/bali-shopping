@@ -52,7 +52,8 @@
    "minyak-tawon",
    "merubali-cocoflat"
   ],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.64928,115.13765"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.64928,115.13765",
+  "icon": "🏪"
  },
  {
   "id": "pepito-batu-bolong",
@@ -122,7 +123,8 @@
    "kerupuk-stick-udang-threads",
    "lapis-legit-cake"
   ],
-  "source": "https://www.openstreetmap.org/node/5835409888"
+  "source": "https://www.openstreetmap.org/node/5835409888",
+  "icon": "🛒"
  },
  {
   "id": "guardian-batu-bolong",
@@ -149,7 +151,8 @@
    "herborist-lulur-frangipani",
    "herborist-body-butter"
   ],
-  "source": "https://www.openstreetmap.org/node/5246521460"
+  "source": "https://www.openstreetmap.org/node/5246521460",
+  "icon": "💊"
  },
  {
   "id": "sensatia-canggu",
@@ -168,7 +171,8 @@
    "sensatia-botanicals"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.653514,115.13237"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.653514,115.13237",
+  "icon": "🧴"
  },
  {
   "id": "secret-garden-canggu",
@@ -184,7 +188,8 @@
    "secret-garden-perfume"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.660046,115.139746"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.660046,115.139746",
+  "icon": "🌸"
  },
  {
   "id": "utama-spice-canggu",
@@ -200,7 +205,8 @@
    "utama-spice"
   ],
   "maybe": [],
-  "source": "https://www.openstreetmap.org/node/13437165107"
+  "source": "https://www.openstreetmap.org/node/13437165107",
+  "icon": "🌿"
  },
  {
   "id": "junglegold-canggu",
@@ -219,7 +225,8 @@
    "junglegold-bali"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.648311,115.138607"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.648311,115.138607",
+  "icon": "🍫"
  },
  {
   "id": "alive-canggu",
@@ -239,7 +246,8 @@
    "tempe-man-chips"
   ],
   "maybe": [],
-  "source": "https://www.alivewholefoods.com/"
+  "source": "https://www.alivewholefoods.com/",
+  "icon": "🥗"
  },
  {
   "id": "love-anchor",
@@ -258,7 +266,8 @@
   "maybe": [
    "bali-incense-sticks"
   ],
-  "source": "https://www.openstreetmap.org/node/5613723877"
+  "source": "https://www.openstreetmap.org/node/5613723877",
+  "icon": "🛍️"
  },
  {
   "id": "isha-canggu",
@@ -275,7 +284,8 @@
   "offRoute": false,
   "confirmed": [],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.652531,115.128191"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.652531,115.128191",
+  "icon": "🧴"
  },
  {
   "id": "onuka",
@@ -292,7 +302,8 @@
   "offRoute": false,
   "confirmed": [],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.660859,115.14686"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.660859,115.14686",
+  "icon": "🍫"
  },
  {
   "id": "coco-ubud",
@@ -362,7 +373,8 @@
    "kerupuk-stick-udang-threads",
    "lapis-legit-cake"
   ],
-  "source": "https://www.openstreetmap.org/way/371348349"
+  "source": "https://www.openstreetmap.org/way/371348349",
+  "icon": "🛒"
  },
  {
   "id": "pepito-peliatan",
@@ -433,7 +445,8 @@
    "kerupuk-stick-udang-threads",
    "lapis-legit-cake"
   ],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.524444,115.264961"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.524444,115.264961",
+  "icon": "🛒"
  },
  {
   "id": "pepito-andong",
@@ -503,7 +516,8 @@
    "kerupuk-stick-udang-threads",
    "lapis-legit-cake"
   ],
-  "source": "https://www.openstreetmap.org/way/545154883"
+  "source": "https://www.openstreetmap.org/way/545154883",
+  "icon": "🛒"
  },
  {
   "id": "guardian-ubud",
@@ -527,7 +541,8 @@
    "herborist-lulur-frangipani",
    "herborist-body-butter"
   ],
-  "source": "https://www.openstreetmap.org/node/6715830479"
+  "source": "https://www.openstreetmap.org/node/6715830479",
+  "icon": "💊"
  },
  {
   "id": "sensatia-ubud",
@@ -546,7 +561,8 @@
    "sensatia-botanicals"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.508301,115.261825"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.508301,115.261825",
+  "icon": "🧴"
  },
  {
   "id": "oemah-herborist",
@@ -566,7 +582,8 @@
    "herborist-body-butter"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.507094,115.263287"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.507094,115.263287",
+  "icon": "🧴"
  },
  {
   "id": "secret-garden-ubud",
@@ -585,7 +602,8 @@
    "secret-garden-perfume"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.507495,115.262131"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.507495,115.262131",
+  "icon": "🌸"
  },
  {
   "id": "utama-spice-ubud",
@@ -604,7 +622,8 @@
    "utama-spice"
   ],
   "maybe": [],
-  "source": "https://www.openstreetmap.org/node/4113512889"
+  "source": "https://www.openstreetmap.org/node/4113512889",
+  "icon": "🌿"
  },
  {
   "id": "junglegold-ubud",
@@ -623,7 +642,8 @@
    "junglegold-bali"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.506187,115.262639"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.506187,115.262639",
+  "icon": "🍫"
  },
  {
   "id": "kou-cuisine",
@@ -642,7 +662,8 @@
    "kou-cuisine-jam"
   ],
   "maybe": [],
-  "source": "https://www.openstreetmap.org/node/4368127195"
+  "source": "https://www.openstreetmap.org/node/4368127195",
+  "icon": "🍓"
  },
  {
   "id": "ubud-art-market",
@@ -661,7 +682,8 @@
   "maybe": [
    "bali-incense-sticks"
   ],
-  "source": "https://www.openstreetmap.org/node/5633924622"
+  "source": "https://www.openstreetmap.org/node/5633924622",
+  "icon": "🛍️"
  },
  {
   "id": "falala-ubud",
@@ -678,7 +700,8 @@
   "offRoute": false,
   "confirmed": [],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.523468,115.263248"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.523468,115.263248",
+  "icon": "🍫"
  },
  {
   "id": "bazaar-keramik",
@@ -695,7 +718,8 @@
   "offRoute": false,
   "confirmed": [],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=-8.532221,115.271803"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.532221,115.271803",
+  "icon": "🍽️"
  },
  {
   "id": "bintang-seminyak",
@@ -765,7 +789,8 @@
    "kerupuk-stick-udang-threads",
    "lapis-legit-cake"
   ],
-  "source": "https://www.openstreetmap.org/node/1408180809"
+  "source": "https://www.openstreetmap.org/node/1408180809",
+  "icon": "🛒"
  },
  {
   "id": "pie-susu-asli",
@@ -784,7 +809,8 @@
    "pie-susu-asli-enaaak"
   ],
   "maybe": [],
-  "source": "https://www.openstreetmap.org/node/4419795058"
+  "source": "https://www.openstreetmap.org/node/4419795058",
+  "icon": "🥧"
  },
  {
   "id": "secret-garden-icon",
@@ -800,7 +826,8 @@
    "secret-garden-perfume"
   ],
   "maybe": [],
-  "source": "https://www.google.com/maps/search/?api=1&query=Secret+Garden+ICON+Bali+Sanur"
+  "source": "https://www.google.com/maps/search/?api=1&query=Secret+Garden+ICON+Bali+Sanur",
+  "icon": "🌸"
  },
  {
   "id": "republic-of-soap",
@@ -819,6 +846,7 @@
    "republic-of-soap"
   ],
   "maybe": [],
-  "source": "https://www.republicofsoap.com/"
+  "source": "https://www.republicofsoap.com/",
+  "icon": "🧼"
  }
 ]

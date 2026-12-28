@@ -1,10 +1,11 @@
 import { isWanted } from "./logic.js";
-import { AREA_NAME } from "./trip.js";
+import { AREA_NAME, VERSION } from "./trip.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const TIERS = [["all", "全部"], ["wife", "💝 老婆想買"], ["wanted", "想買的全部"], ["left", "還沒買到"], ["bought", "已買到"], ["must", "🔥 超高人氣"], ["popular", "👍 多人推薦"], ["pick", "✨ 在地特色"]];
-const CHANNELS = [["all", "全部"], ["supermarket", "超市・超商"], ["specialty_or_large", "大超市或專賣店"], ["non_supermarket", "專賣店・市集"]];
+const TIERS = [["all", "全部"], ["wife", "💝 老婆想買"], ["wanted", "想買的全部"], ["left", "還沒買到"], ["bought", "已買到"], ["must", "🔥 超高人氣必買"], ["popular", "👍 多人推薦"], ["pick", "✨ 在地特色精選"]];
+const CHANNELS = [["all", "全部通路"], ["supermarket", "🛒 超市・超商"], ["specialty_or_large", "🏬 大超市或專賣店"], ["non_supermarket", "📍 專賣店・市集"]];
+const CHANNEL_NAME = Object.fromEntries(CHANNELS);
 const SORTS = [["wife", "老婆想買優先"], ["hot", "熱門優先"], ["price", "價格低到高"]];
 export const DEFAULT_FILTERS = { tier: "all", channel: "all", category: "all", sort: "wife" };
 
@@ -15,26 +16,28 @@ export function productRow(p, state) {
     <button type="button" class="row-main" data-action="detail">
       <img src="${p.image}" alt="" loading="lazy" width="76" height="76" />
       <span class="row-text"><span class="brand">${esc(p.brand)}</span><span class="name">${esc(p.name)}</span>
-      <span class="tags">${p.wifePick ? '<span class="tag wife">💝 老婆想買</span>' : ""}${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
+      <span class="tags">${p.wifePick ? '<span class="tag wife">💝 老婆想買</span>' : ""}${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${state.tab === "products" ? `<span class="tag">${CHANNEL_NAME[p.channelType]}</span><span class="tag">${esc(p.category)}</span>` : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
     </button>
     ${p.wifePick ? "" : `<button type="button" class="tick" data-action="want" aria-pressed="${!!want}" aria-label="想買 ${esc(p.name)}"><i>＋</i>想買</button>`}
     <button type="button" class="tick" data-action="bought" aria-pressed="${bought}" aria-label="已買到 ${esc(p.name)}"><i>✓</i>買到</button>
   </li>`;
 }
 
+const tierOk = (tier, p, list) => {
+  if (tier === "all") return true;
+  if (tier === "wife") return p.wifePick;
+  if (tier === "wanted") return isWanted(p, list);
+  if (tier === "left") return isWanted(p, list) && !list.bought[p.id];
+  if (tier === "bought") return !!list.bought[p.id];
+  return p.tier === tier;
+};
+
 function filtered({ products, list, filters: f, search }) {
   const q = search.trim().toLowerCase();
   const rank = { must: 0, popular: 1, pick: 2 };
   const hot = (a, b) => rank[a.tier] - rank[b.tier] || b.sourceCount - a.sourceCount;
-  const tierOk = {
-    all: () => true,
-    wife: (p) => p.wifePick,
-    wanted: (p) => isWanted(p, list),
-    left: (p) => isWanted(p, list) && !list.bought[p.id],
-    bought: (p) => list.bought[p.id],
-  };
   return products
-    .filter((p) => (tierOk[f.tier] || ((x) => x.tier === f.tier))(p))
+    .filter((p) => tierOk(f.tier, p, list))
     .filter((p) => f.channel === "all" || p.channelType === f.channel)
     .filter((p) => f.category === "all" || p.category === f.category)
     .filter((p) => !q || [p.brand, p.name, p.category, p.reason, p.tips, p.channel, p.wifePick ? "老婆" : ""].join(" ").toLowerCase().includes(q))
@@ -50,25 +53,32 @@ export function summaryHtml({ products, list, rate }) {
   return `想買 <b>${wanted.length}</b> 項，還剩 <b>${left.length}</b> 項。剩下的約 <b>NT$ ${Math.round(idr * rate).toLocaleString()}</b>${none ? `<br><span class="muted">有 ${none} 項沒有價格，實際會更高</span>` : ""}`;
 }
 
+function chipRow(key, label, opts, count) {
+  return `<div class="chip-row" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button type="button" class="chip" data-filter="${key}" data-value="${esc(v)}">${esc(t)}<b>${count(v)}</b></button>`).join("")}</div>`;
+}
+
 export function renderProducts(root, state) {
-  const f = state.filters;
-  const on = ["tier", "channel", "category"].filter((k) => f[k] !== "all").length;
+  const { products, list, filters } = state;
+  const cats = [["all", "全部種類"], ...[...new Set(products.map((p) => p.category))].map((c) => [c, c])];
+  const number = (key) => (v) => products.filter((p) => v === "all" || p[key] === v).length;
   root.innerHTML = `<div class="bar"><input id="search" type="search" placeholder="找品牌或商品" aria-label="找品牌或商品" value="${esc(state.search)}" enterkeyhint="search" />
-    <button type="button" class="btn ${on ? "on" : ""}" data-action="filter">篩選${on ? ` ${on}` : ""}</button><button type="button" class="btn" data-action="more">更多</button></div>
-    <p id="summary">${summaryHtml(state)}</p><ul class="rows" id="rows"></ul>`;
+    <button type="button" class="btn" data-action="to-filters">篩選</button><button type="button" class="btn" data-action="more">更多</button></div>
+    <div id="filters">${chipRow("tier", "推薦", TIERS, (v) => products.filter((p) => tierOk(v, p, list)).length)}${chipRow("channel", "通路", CHANNELS, number("channelType"))}${chipRow("category", "種類", cats, number("category"))}</div>
+    <p id="summary">${summaryHtml(state)}</p>
+    <div class="shown"><span id="shown"></span><select id="sort" aria-label="排序">${SORTS.map(([v, t]) => `<option value="${v}" ${filters.sort === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    <ul class="rows" id="rows"></ul>`;
   renderRows(root, state);
 }
 
 export function renderRows(root, state) {
   const items = filtered(state);
-  root.querySelector("#rows").innerHTML = items.map((p) => productRow(p, state)).join("") || '<li class="empty">找不到符合的商品，換個關鍵字或清除篩選看看。</li>';
+  root.querySelectorAll("[data-filter]").forEach((b) => { const on = state.filters[b.dataset.filter] === b.dataset.value; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  root.querySelector("#shown").textContent = `顯示 ${items.length} / ${state.products.length} 項`;
+  root.querySelector("#rows").innerHTML = items.map((p) => productRow(p, state)).join("") || '<li class="empty">找不到符合的商品。換個關鍵字，或把上面三排都選「全部」。</li>';
 }
 
-export function filterSheet({ products, filters }) {
-  const cats = [["all", "全部"], ...[...new Set(products.map((p) => p.category))].map((c) => [c, c])];
-  const group = (key, title, opts) => `<h3>${title}</h3><div class="chips">${opts.map(([v, t]) => `<button type="button" class="btn ${filters[key] === v ? "on" : ""}" aria-pressed="${filters[key] === v}" data-filter="${key}" data-value="${esc(v)}">${esc(t)}</button>`).join("")}</div>`;
-  return `<h2>篩選</h2>${group("tier", "推薦", TIERS)}${group("channel", "哪裡買", CHANNELS)}${group("category", "種類", cats)}${group("sort", "排序", SORTS)}
-    <div class="acts"><button type="button" class="btn" data-action="reset-filter">清除篩選</button><button type="button" class="btn main" data-action="close">看結果</button></div>`;
+export function updateTierCounts(root, state) {
+  root.querySelectorAll('[data-filter="tier"]').forEach((b) => { b.querySelector("b").textContent = state.products.filter((p) => tierOk(b.dataset.value, p, state.list)).length; });
 }
 
 export function detailSheet(p, state) {
@@ -93,5 +103,5 @@ export function moreSheet({ avoidList, rate }) {
   return `<h2>更多</h2><h3>印尼盾換台幣</h3><div class="rate"><label for="idr">Rp</label><input id="idr" type="number" inputmode="numeric" min="0" step="1000" value="100000" /><b id="twd">≈ NT$ ${Math.round(100000 * rate)}</b></div>
     <div class="rate" style="margin-top:8px"><label for="rate">匯率</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.00001" value="${rate}" /></div>
     <h3>清單</h3><div class="chips"><button type="button" class="btn" data-action="csv">匯出表格</button><button type="button" class="btn" data-action="print">列印</button><button type="button" class="btn" data-action="clear">清除所有勾選</button></div>
-    <h3>避雷清單</h3><ul>${avoidList.map((a) => `<li><b>${esc(a.item)}</b><br><span class="muted">${esc(a.reason)}</span></li>`).join("")}</ul>`;
+    <h3>避雷清單</h3><ul>${avoidList.map((a) => `<li><b>${esc(a.item)}</b><br><span class="muted">${esc(a.reason)}</span></li>`).join("")}</ul><p class="muted" style="margin-top:18px">版本 ${VERSION}</p>`;
 }
