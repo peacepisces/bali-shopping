@@ -1,0 +1,46 @@
+import { DAYS } from "./trip.js";
+
+export const isWanted = (p, list) => !!(p.wifePick || list.want[p.id]);
+
+export function pickDefaultDate(now) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  return DAYS.some((d) => d.date === today) ? today : DAYS[0].date;
+}
+
+export function storesForDay(stores, date) {
+  const day = DAYS.find((d) => d.date === date);
+  return day.slots.flatMap((slot) =>
+    stores
+      .filter((s) => !s.offRoute && s.area === slot.area)
+      .map((store) => ({ store, slot, open: store.hours ? store.hours[0] < slot.to && store.hours[1] > slot.from : null }))
+  );
+}
+
+export function productsForStore(store, products, list, showAll) {
+  const pick = (ids) =>
+    products
+      .filter((p) => ids.includes(p.id) && (showAll || isWanted(p, list)))
+      .sort((a, b) => !!list.bought[a.id] - !!list.bought[b.id] || isWanted(b, list) - isWanted(a, list));
+  return { confirmed: pick(store.confirmed), maybe: pick(store.maybe.filter((id) => !store.confirmed.includes(id))) };
+}
+
+export function wantedCount(store, products, list) {
+  const { confirmed, maybe } = productsForStore(store, products, list, false);
+  return [...confirmed, ...maybe].filter((p) => !list.bought[p.id]).length;
+}
+
+export function distanceMeters(a, b) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+}
+
+export function sortByDistance(stores, pos) {
+  return stores
+    .map((store) => ({ store, meters: store.lat === null ? null : distanceMeters(pos, store) }))
+    .sort((a, b) => (a.meters ?? Infinity) - (b.meters ?? Infinity));
+}
+
+export const isInBali = (pos) => pos.lat > -8.9 && pos.lat < -8 && pos.lng > 114.4 && pos.lng < 115.8;
+
+export const showPerishableTip = (product, date) => product.perishable && date >= "2027-01-04" && date <= "2027-01-05";
