@@ -148,3 +148,4 @@ try {
   view.innerHTML = '<p class="empty">資料載入失敗。請確認網路後重新整理。</p>';
 }
 document.body.dataset.ready = "1";
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
