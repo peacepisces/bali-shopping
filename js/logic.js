@@ -16,6 +16,14 @@ export function storesForDay(stores, date) {
   );
 }
 
+// 把當天的店分成「順路的」（依路線順序）和其他
+export function routeForDay(stores, date) {
+  const all = storesForDay(stores, date);
+  const stops = DAYS.find((d) => d.date === date).stops.map((stop) => ({ ...stop, items: (stop.stores || []).map((id) => all.find((x) => x.store.id === id)).filter(Boolean) }));
+  const planned = new Set(stops.flatMap((s) => s.items));
+  return { stops, others: all.filter((x) => !planned.has(x)) };
+}
+
 export function productsForStore(store, products, list, showAll) {
   const pick = (ids) =>
     products

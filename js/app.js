@@ -1,7 +1,7 @@
 import { pickDefaultDate, isWanted, isInBali } from "./logic.js";
 import { loadList, saveList } from "./list.js";
 import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
-import { renderNearby, renderList, openStore, updateStats, foldMap } from "./nearby-view.js";
+import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -10,7 +10,7 @@ let storage = null;
 try { storage = window.localStorage; } catch { /* 瀏覽器封鎖儲存時，清單只留在這次開啟 */ }
 
 const state = {
-  tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null, openStore: null, mapHidden: false,
+  tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null, openStore: null, mapHidden: false, folds: {},
   list: loadList(storage), products: [], stores: [], avoidList: [],
   filters: { ...DEFAULT_FILTERS }, search: "", rate: 0.00179,
 };
@@ -113,7 +113,7 @@ document.addEventListener("click", (e) => {
   const d = el.dataset;
   if (d.tab) { locating++; state.tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.filter) { state.filters[d.filter] = d.value; renderRows(view, state); el.scrollIntoView({ inline: "nearest", block: "nearest" }); return; }
-  if (d.date) { locating++; state.date = d.date; state.pos = null; state.openStore = null; $("#geo").textContent = ""; renderList(view, state); return; }
+  if (d.date) { locating++; state.date = d.date; state.pos = null; state.openStore = null; state.folds = {}; $("#geo").textContent = ""; renderList(view, state); return; }
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
   ({
@@ -126,7 +126,12 @@ document.addEventListener("click", (e) => {
     more: () => openSheet(() => moreSheet(state)),
     close: closeSheet,
     locate,
-    store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state); },
+    store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state);
+      const card = el.closest("[data-store]"); // 收起很長的店時，回到那張店卡
+      if (!state.openStore && card.getBoundingClientRect().top < 80) card.scrollIntoView({ block: "start" }); },
+    stop: () => { if (state.mapHidden) { state.mapHidden = false; foldMap(view, state); } showStop(state, Number(el.closest("[data-stop]").dataset.stop)); $("#mapBox").scrollIntoView({ block: "center", behavior: "smooth" }); },
+    fold: () => { const key = d.fold; state.folds[key] = el.getAttribute("aria-expanded") !== "true"; renderList(view, state); view.querySelector(`[data-fold="${key}"]`).focus({ preventScroll: true }); },
+    top: () => scrollTo({ top: 0, behavior: "smooth" }),
     "show-all": () => { state.showAll = true; renderList(view, state); },
     "show-wanted": () => { state.showAll = false; renderList(view, state); },
     "toggle-map": () => { state.mapHidden = !state.mapHidden; foldMap(view, state); },
@@ -140,7 +145,7 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "sort") { state.filters.sort = e.target.value; renderRows(view, state); }
   if (e.target.id === "search") { state.search = e.target.value; renderRows(view, state); }
   if (e.target.id === "idr" || e.target.id === "rate") {
-    if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) s.innerHTML = summaryHtml(state); }
+    if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) { s.innerHTML = summaryHtml(state); renderRows(view, state); } }
     $("#twd").textContent = `≈ NT$ ${Math.round((Number($("#idr").value) || 0) * state.rate).toLocaleString()}`;
   }
 });
@@ -151,8 +156,10 @@ function checkDay() {
   if (document.visibilityState !== "visible" || now === today) return;
   today = now;
   state.date = now;
+  state.folds = {};
   if (state.tab === "nearby" && state.stores.length) renderList(view, state);
 }
+addEventListener("scroll", () => { $("#top").hidden = scrollY < 900; }, { passive: true });
 document.addEventListener("visibilitychange", checkDay);
 addEventListener("pageshow", checkDay);
 

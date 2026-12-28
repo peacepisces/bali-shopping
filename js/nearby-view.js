@@ -1,5 +1,5 @@
 import { DAYS, AREA_NAME } from "./trip.js";
-import { storesForDay, productsForStore, storeStats, sortByDistance, isOpenAt, showPerishableTip } from "./logic.js";
+import { routeForDay, productsForStore, storeStats, sortByDistance, isOpenAt, showPerishableTip } from "./logic.js";
 import { createMap } from "./map.js";
 import { esc, productRow } from "./products-view.js";
 
@@ -7,7 +7,6 @@ let map = null;
 
 const far = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} 公尺` : `${(m / 1000).toFixed(1)} 公里`);
 const hoursText = (h) => (!h ? "營業時間未確認" : h[1] === "24:00" ? "24 小時" : `${h[0]}–${h[1]}`);
-const slotText = ({ from, to }) => (from === "00:00" ? (to === "24:00" ? "全天" : `${to} 前`) : `${from} 後`);
 const navUrl = (s) => (s.lat === null ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name} ${s.address}`)}` : `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`);
 
 const withStats = (x, state) => {
@@ -29,14 +28,16 @@ function byCategory(ps, state) {
   return cats.map((c) => { const own = ps.filter((p) => p.category === c); return `<h5>${esc(c)}<span class="muted">${own.length} 樣</span></h5><ul class="rows">${own.map((p) => productRow(p, state)).join("")}</ul>`; }).join("");
 }
 
-function currentItems(state) {
-  const { stores, pos, date } = state;
-  const items = pos
-    ? sortByDistance(stores.filter((s) => !s.offRoute || s.lat !== null), pos).map((x) => ({ ...x, open: isOpenAt(x.store, new Date()) }))
-    : storesForDay(stores, date);
-  items.forEach((x) => withStats(x, state));
-  if (!pos) items.sort((a, b) => (a.slot.from > b.slot.from) - (a.slot.from < b.slot.from) || b.listed - a.listed || (a.open === false) - (b.open === false) || b.sure + b.maybe - a.sure - a.maybe);
-  return items;
+function nearItems(state) {
+  return sortByDistance(state.stores.filter((s) => !s.offRoute || s.lat !== null), state.pos).map((x) => withStats({ ...x, open: isOpenAt(x.store, new Date()) }, state));
+}
+
+function dayRoute(state) {
+  const { stops, others } = routeForDay(state.stores, state.date);
+  stops.forEach((s) => s.items.forEach((x) => withStats(x, state)));
+  others.forEach((x) => withStats(x, state));
+  others.sort((a, b) => (a.slot.from > b.slot.from) - (a.slot.from < b.slot.from) || b.listed - a.listed || (a.open === false) - (b.open === false) || b.sure + b.maybe - a.sure - a.maybe);
+  return { stops, others };
 }
 
 function storeBody(store, state) {
@@ -45,6 +46,35 @@ function storeBody(store, state) {
   const none = store.confirmed.length + store.maybe.length ? "這裡沒有你們標記想買的東西。切到「全部商品」可以看其他的。" : "必買清單裡沒有這家的商品，順路逛逛就好。";
   return `<p>${esc(store.note)}</p><p class="muted">${esc(store.address)}</p><a class="btn main nav" target="_blank" rel="noopener" href="${esc(navUrl(store))}">導航（Google Maps）</a>
     ${part("確定有賣", "", confirmed)}${part("可能有賣", "依店家類型推測，以現場為準", maybe)}${confirmed.length + maybe.length ? "" : `<p class="muted none">${none}</p>`}`;
+}
+
+// 點這一站時地圖要放大的範圍
+const stopPoints = (s) => [s.at, ...s.items.filter((x) => x.store.lat !== null).map((x) => [x.store.lat, x.store.lng])];
+
+function stopHtml(s, i, state) {
+  const text = `<b class="no">${i + 1}</b><span><small>${s.when}</small>${esc(s.name)}</span>`;
+  return `<section class="stop" data-stop="${i}">${s.at ? `<button type="button" class="stop-head" data-action="stop">${text}<span class="see">看地圖</span></button>` : `<div class="stop-head">${text}</div>`}
+    ${s.note ? `<p class="muted stop-note">${esc(s.note)}</p>` : ""}${s.items.map((x) => storeCard(x, state)).join("")}</section>`;
+}
+
+function othersHtml(items, state) {
+  let area = "";
+  let listed = true;
+  const twoAreas = new Set(items.map((x) => x.store.area)).size > 1;
+  return items.map((x) => {
+    const moved = x.store.area !== area;
+    if (moved) listed = true;
+    area = x.store.area;
+    const extra = listed && !x.listed ? '<h4 class="extra">行程想逛的店</h4>' : "";
+    listed = x.listed;
+    return (moved && twoAreas ? `<h4 class="extra">${AREA_NAME[area]}</h4>` : "") + extra + storeCard(x, state);
+  }).join("");
+}
+
+const fold = (key, label, open, html) => `<button type="button" class="fold" data-action="fold" data-fold="${key}" aria-expanded="${open}">${label}<span class="arrow" aria-hidden="true">▾</span></button>${open ? html : ""}`;
+
+export function showStop(state, index) {
+  map.showStop(stopPoints(dayRoute(state).stops[index]));
 }
 
 function storeCard(item, state) {
@@ -62,11 +92,11 @@ export function renderNearby(root, state, actions) {
   map?.destroy();
   root.innerHTML = `<div class="bar days" role="group" aria-label="選日期">${DAYS.map((d) => `<button type="button" class="btn day" data-date="${d.date}"><span>${d.label}</span><small>週${d.week}</small><small>${d.place}</small></button>`).join("")}</div>
     <p id="geo" role="status"></p><div id="mapBox"><div id="map"></div></div>
-    <div class="map-foot"><button type="button" class="btn" data-action="locate">📍 找我附近的店</button><button type="button" class="btn" data-action="toggle-map"></button></div><p class="muted" id="mapNote">圖示代表店的種類，點一下看能買什麼。疊在一起會先放大。</p>
+    <div class="map-foot"><button type="button" class="btn" data-action="locate">📍 找我附近的店</button><button type="button" class="btn" data-action="toggle-map"></button></div><p class="muted" id="mapNote">數字是當天的順序，點數字會放大；點店家圖示看能買什麼。</p>
     <div id="nearList"></div>`;
   map = createMap(root.querySelector("#map"), actions.selectStore, (ok) => {
     const note = root.querySelector("#mapNote");
-    if (note) note.textContent = ok ? "圖示代表店的種類，點一下看能買什麼。疊在一起會先放大。" : "地圖載入不了，清單仍可使用";
+    if (note) note.textContent = ok ? "數字是當天的順序，點數字會放大；點店家圖示看能買什麼。" : "地圖載入不了，清單仍可使用";
   });
   foldMap(root, state);
   renderList(root, state);
@@ -79,31 +109,28 @@ export function foldMap(root, state) {
 }
 
 export function renderList(root, state) {
-  const items = currentItems(state);
+  const { stops, others } = state.pos ? { stops: [], others: nearItems(state) } : dayRoute(state);
+  const planned = stops.flatMap((s) => s.items);
+  const showOthers = !!state.pos || (state.folds.others ?? !planned.length); // 當天沒排採買時直接列出附近的店
   root.querySelectorAll("[data-date]").forEach((b) => { const on = !state.pos && b.dataset.date === state.date; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); });
   root.querySelector('[data-action="locate"]').classList.toggle("on", !!state.pos);
 
+  const day = DAYS.find((d) => d.date === state.date);
   const pies = state.pos ? [] : state.products.filter((p) => showPerishableTip(p, state.date) && !state.list.bought[p.id]);
   const tip = pies.length ? `<p class="tip warn">🥧 這兩天可以買了（效期短）：${pies.map((p) => esc(p.brand)).join("、")}</p>` : "";
-  let area = "";
-  let listed = true;
-  const cards = items.map((x) => {
-    const head = !state.pos && x.store.area !== area ? `<h3>${AREA_NAME[x.store.area]}<span class="muted">${slotText(x.slot)}</span></h3>` : "";
-    if (x.store.area !== area) listed = true;
-    area = x.store.area;
-    const extra = !state.pos && listed && !x.listed ? "<h4 class=\"extra\">行程想逛的店</h4>" : "";
-    listed = x.listed;
-    return head + extra + storeCard(x, state);
-  }).join("");
+  const route = state.pos ? "" : `<h2>${day.label} 週${day.week}<span>${day.title}</span></h2>`;
+  const list = state.pos ? othersHtml(others, state) : `${stops.map((s, i) => stopHtml(s, i, state)).join("")}${planned.length ? "" : '<p class="tip">今天沒有排採買。要補貨的話，看下面附近的店。</p>'}
+    ${fold("others", `附近其他店（${others.length} 家）`, showOthers, othersHtml(others, state))}`;
   const off = state.stores.filter((s) => s.offRoute && !(state.pos && s.lat !== null)).map((store) => withStats({ store, open: null }, state));
-  root.querySelector("#nearList").innerHTML = `${tip}<div class="seg"><button type="button" class="btn ${state.showAll ? "" : "on"}" data-action="show-wanted" aria-pressed="${!state.showAll}">只看想買的</button><button type="button" class="btn ${state.showAll ? "on" : ""}" data-action="show-all" aria-pressed="${state.showAll}">全部商品</button></div>
-    <div id="stores">${cards}</div><section id="offroute"><h3>不順路的店</h3>${off.map((x) => storeCard(x, state)).join("")}</section>`;
+  root.querySelector("#nearList").innerHTML = `${route}${tip}<div class="seg"><button type="button" class="btn ${state.showAll ? "" : "on"}" data-action="show-wanted" aria-pressed="${!state.showAll}">只看想買的</button><button type="button" class="btn ${state.showAll ? "on" : ""}" data-action="show-all" aria-pressed="${state.showAll}">全部商品</button></div>
+    <div id="stores">${list}</div><section id="offroute">${fold("off", `不順路的店（${off.length} 家）`, state.folds.off, off.map((x) => storeCard(x, state)).join(""))}</section>`;
 
-  // 地圖只拉近到最相關的範圍，不然店家會擠成一團：定位時是自己和最近三家店，換區那天是第一個地區
-  const placed = items.filter((x) => x.store.lat !== null).map((x) => x.store);
-  const near = state.pos ? [state.pos, ...placed.slice(0, 3)] : placed.filter((s) => s.area === items[0].store.area);
-  const focus = near.map((p) => [p.lat, p.lng]);
-  map.setStores(items, focus);
+  // 有路線時地圖顯示整條路線；定位時是自己和最近三家店
+  const shown = [...planned, ...(showOthers ? others : [])];
+  const at = (x) => [x.store.lat, x.store.lng];
+  const placed = shown.filter((x) => x.store.lat !== null);
+  const marks = stops.map((s, i) => ({ ...s, no: i + 1 })).filter((s) => s.at).map((s) => ({ ...s, near: stopPoints(s) }));
+  map.setStores(shown, state.pos ? [[state.pos.lat, state.pos.lng], ...placed.slice(0, 3).map(at)] : [...marks.map((m) => m.at), ...placed.map(at)], marks);
   map.setPosition(state.pos);
   if (state.openStore) map.select(state.openStore);
 }

@@ -10,13 +10,16 @@ const SORTS = [["wife", "老婆想買優先"], ["hot", "熱門優先"], ["price"
 export const DEFAULT_FILTERS = { tier: "all", channel: "all", category: "all", sort: "wife" };
 
 export function productRow(p, state) {
+  // 整份清單都是想買的時，不用每一列都再標一次
+  const mixed = state.tab === "products" ? !["wife", "wanted", "left"].includes(state.filters.tier) : state.showAll;
+  const price = p.priceIdrEstimate ? `<span class="price">約 NT$ ${Math.max(1, Math.round(p.priceIdrEstimate * state.rate))}</span>` : "";
   const bought = !!state.list.bought[p.id];
   const want = state.list.want[p.id];
   return `<li class="row ${bought ? "bought" : ""}" data-product="${p.id}">
     <button type="button" class="row-main" data-action="detail">
       <img src="${p.image}" alt="" loading="lazy" width="76" height="76" />
-      <span class="row-text"><span class="brand">${esc(p.brand)}</span><span class="name">${esc(p.name)}</span>
-      <span class="tags">${p.wifePick ? '<span class="tag wife">💝 老婆想買</span>' : ""}${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${state.tab === "products" ? `<span class="tag">${CHANNEL_NAME[p.channelType]}</span><span class="tag">${esc(p.category)}</span>` : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
+      <span class="row-text"><span class="brand">${esc(p.brand)}${p.wifePick && mixed ? ' <span class="heart" role="img" aria-label="老婆想買">💝</span>' : ""}</span><span class="name">${esc(p.name)}</span>${price}
+      <span class="tags">${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${state.tab === "products" ? `<span class="tag">${CHANNEL_NAME[p.channelType]}</span><span class="tag">${esc(p.category)}</span>` : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
     </button>
     ${p.wifePick ? "" : `<button type="button" class="tick" data-action="want" aria-pressed="${!!want}" aria-label="想買 ${esc(p.name)}"><i>＋</i>想買</button>`}
     <button type="button" class="tick" data-action="bought" aria-pressed="${bought}" aria-label="已買到 ${esc(p.name)}"><i>✓</i>買到</button>
