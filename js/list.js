@@ -13,8 +13,8 @@ function read(storage, key) {
 
 export function loadList(storage) {
   const saved = read(storage, KEY);
-  if (saved) return { want: isObj(saved.want) ? saved.want : {}, bought: isObj(saved.bought) ? saved.bought : {} };
-  return { want: read(storage, OLD_KEY) || {}, bought: {} };
+  if (saved) return { want: isObj(saved.want) ? saved.want : {}, bought: isObj(saved.bought) ? saved.bought : {}, skip: isObj(saved.skip) ? saved.skip : {} };
+  return { want: read(storage, OLD_KEY) || {}, bought: {}, skip: {} };
 }
 
 export function saveList(storage, list) {

@@ -44,8 +44,8 @@ main{max-width:680px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)
 .tick[data-action=want] i{border-radius:50%;color:#8b948e}
 .tick[aria-pressed=true]{color:var(--palm)}
 .tick[aria-pressed=true] i{background:var(--palm);border-color:var(--palm);color:#fff}
-.tick[data-action=want][aria-pressed=true]{color:var(--terra-dark)}
-.tick[data-action=want][aria-pressed=true] i{background:var(--terra-dark);border-color:var(--terra-dark)}
+.tick[data-action=want][aria-pressed=true]{color:var(--pink)}
+.tick[data-action=want][aria-pressed=true] i{background:var(--pink);border-color:var(--pink);color:#fff}
 .row.bought .row-main{opacity:.55}
 .row.bought .name{text-decoration:line-through}
 

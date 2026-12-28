@@ -1,6 +1,21 @@
 import { DAYS } from "./trip.js";
 
-export const isWanted = (p, list) => !!(p.wifePick || list.want[p.id]);
+// 截圖裡的商品（wifePick）預設想買，取消的記在 list.skip
+export const isWifePick = (p, list) => p.wifePick && !list.skip?.[p.id];
+export const isWanted = (p, list) => !!(isWifePick(p, list) || list.want[p.id]);
+
+export function setWanted(p, list, on) {
+  const want = { ...list.want };
+  const skip = { ...list.skip };
+  if (on) {
+    delete skip[p.id];
+    if (!p.wifePick) want[p.id] ||= 1;
+  } else {
+    delete want[p.id];
+    if (p.wifePick) skip[p.id] = true;
+  }
+  return { ...list, want, skip };
+}
 
 export function pickDefaultDate(now) {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);

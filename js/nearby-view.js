@@ -116,7 +116,7 @@ export function renderList(root, state) {
   root.querySelector('[data-action="locate"]').classList.toggle("on", !!state.pos);
 
   const day = DAYS.find((d) => d.date === state.date);
-  const pies = state.pos ? [] : state.products.filter((p) => showPerishableTip(p, state.date) && !state.list.bought[p.id]);
+  const pies = state.pos ? [] : state.products.filter((p) => showPerishableTip(p, state.date) && !state.list.skip[p.id] && !state.list.bought[p.id]);
   const tip = pies.length ? `<p class="tip warn">🥧 這兩天可以買了（效期短）：${pies.map((p) => esc(p.brand)).join("、")}</p>` : "";
   const route = state.pos ? "" : `<h2>${day.label} 週${day.week}<span>${day.title}</span></h2>`;
   const list = state.pos ? othersHtml(others, state) : `${stops.map((s, i) => stopHtml(s, i, state)).join("")}${planned.length ? "" : '<p class="tip">今天沒有排採買。要補貨的話，看下面附近的店。</p>'}

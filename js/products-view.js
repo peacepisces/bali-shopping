@@ -1,9 +1,9 @@
-import { isWanted } from "./logic.js";
+import { isWanted, isWifePick } from "./logic.js";
 import { AREA_NAME, VERSION } from "./trip.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const TIERS = [["all", "全部"], ["wife", "💝 老婆想買"], ["wanted", "想買的全部"], ["left", "還沒買到"], ["bought", "已買到"], ["must", "🔥 超高人氣必買"], ["popular", "👍 多人推薦"], ["pick", "✨ 在地特色精選"]];
+const TIERS = [["all", "全部"], ["wife", "💝 老婆想買"], ["wanted", "想買的全部"], ["left", "還沒買到"], ["bought", "已買到"], ["skip", "不買了"], ["must", "🔥 超高人氣必買"], ["popular", "👍 多人推薦"], ["pick", "✨ 在地特色精選"]];
 const CHANNELS = [["all", "全部通路"], ["supermarket", "🛒 超市・超商"], ["specialty_or_large", "🏬 大超市或專賣店"], ["non_supermarket", "📍 專賣店・市集"]];
 const CHANNEL_NAME = Object.fromEntries(CHANNELS);
 const SORTS = [["wife", "老婆想買優先"], ["hot", "熱門優先"], ["price", "價格低到高"]];
@@ -15,20 +15,23 @@ export function productRow(p, state) {
   const price = p.priceIdrEstimate ? `<span class="price">約 NT$ ${Math.max(1, Math.round(p.priceIdrEstimate * state.rate))}</span>` : "";
   const bought = !!state.list.bought[p.id];
   const want = state.list.want[p.id];
+  const wanted = isWanted(p, state.list);
+  const skipped = !!state.list.skip?.[p.id];
   return `<li class="row ${bought ? "bought" : ""}" data-product="${p.id}">
     <button type="button" class="row-main" data-action="detail">
       <img src="${p.image}" alt="" loading="lazy" width="76" height="76" />
-      <span class="row-text"><span class="brand">${esc(p.brand)}${p.wifePick && mixed ? ' <span class="heart" role="img" aria-label="老婆想買">💝</span>' : ""}</span><span class="name">${esc(p.name)}</span>${price}
-      <span class="tags">${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${state.tab === "products" ? `<span class="tag">${CHANNEL_NAME[p.channelType]}</span><span class="tag">${esc(p.category)}</span>` : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
+      <span class="row-text"><span class="brand">${esc(p.brand)}${isWifePick(p, state.list) && mixed ? ' <span class="heart" role="img" aria-label="老婆想買">💝</span>' : ""}</span><span class="name">${esc(p.name)}</span>${price}
+      <span class="tags">${p.tier === "must" ? '<span class="tag must">🔥 人氣</span>' : ""}${state.tab === "products" ? `<span class="tag">${CHANNEL_NAME[p.channelType]}</span><span class="tag">${esc(p.category)}</span>` : ""}${skipped ? '<span class="tag">不買了</span>' : ""}${want > 1 ? `<span class="tag">× ${want}</span>` : ""}</span></span>
     </button>
-    ${p.wifePick ? "" : `<button type="button" class="tick" data-action="want" aria-pressed="${!!want}" aria-label="想買 ${esc(p.name)}"><i>＋</i>想買</button>`}
+    ${mixed || state.tab === "products" ? `<button type="button" class="tick" data-action="want" aria-pressed="${wanted}" aria-label="想買 ${esc(p.name)}"><i>♥</i>想買</button>` : ""}
     <button type="button" class="tick" data-action="bought" aria-pressed="${bought}" aria-label="已買到 ${esc(p.name)}"><i>✓</i>買到</button>
   </li>`;
 }
 
 const tierOk = (tier, p, list) => {
   if (tier === "all") return true;
-  if (tier === "wife") return p.wifePick;
+  if (tier === "wife") return isWifePick(p, list);
+  if (tier === "skip") return !!list.skip?.[p.id];
   if (tier === "wanted") return isWanted(p, list);
   if (tier === "left") return isWanted(p, list) && !list.bought[p.id];
   if (tier === "bought") return !!list.bought[p.id];
@@ -43,8 +46,8 @@ function filtered({ products, list, filters: f, search }) {
     .filter((p) => tierOk(f.tier, p, list))
     .filter((p) => f.channel === "all" || p.channelType === f.channel)
     .filter((p) => f.category === "all" || p.category === f.category)
-    .filter((p) => !q || [p.brand, p.name, p.category, p.reason, p.tips, p.channel, p.wifePick ? "老婆" : ""].join(" ").toLowerCase().includes(q))
-    .sort({ wife: (a, b) => b.wifePick - a.wifePick || hot(a, b), hot, price: (a, b) => (a.priceIdrEstimate ?? Infinity) - (b.priceIdrEstimate ?? Infinity) || hot(a, b) }[f.sort]);
+    .filter((p) => !q || [p.brand, p.name, p.category, p.reason, p.tips, p.channel, isWifePick(p, list) ? "老婆" : ""].join(" ").toLowerCase().includes(q))
+    .sort({ wife: (a, b) => isWifePick(b, list) - isWifePick(a, list) || hot(a, b), hot, price: (a, b) => (a.priceIdrEstimate ?? Infinity) - (b.priceIdrEstimate ?? Infinity) || hot(a, b) }[f.sort]);
 }
 
 export function summaryHtml({ products, list, rate }) {
@@ -94,7 +97,7 @@ export function detailSheet(p, state) {
   return `<h2>${esc(p.brand)}</h2><p>${esc(p.name)}</p><img class="photo" src="${p.image}" alt="${esc(p.brand)} ${esc(p.name)} 包裝" />
     <p><b>${esc(p.priceDisplay)}</b></p>${p.priceTwdNote ? `<p class="muted">${esc(p.priceTwdNote)}</p>` : ""}
     <div class="acts"><button type="button" class="btn ${bought ? "on" : "main"}" data-action="bought" data-id="${p.id}" aria-pressed="${bought}">${bought ? "✓ 已買到" : "買到了"}</button>
-    ${p.wifePick ? "" : `<button type="button" class="btn ${wanted ? "on" : ""}" data-action="want" data-id="${p.id}" aria-pressed="${wanted}">${wanted ? "✓ 想買" : "＋ 想買"}</button>`}
+    <button type="button" class="btn ${wanted ? "on" : ""}" data-action="want" data-id="${p.id}" aria-pressed="${wanted}">${wanted ? "♥ 想買" : "♡ 想買"}</button>
     ${wanted ? `<span class="qty"><button type="button" data-action="less" data-id="${p.id}" aria-label="減少數量">−</button><output>${list.want[p.id] || 1}</output><button type="button" data-action="plus" data-id="${p.id}" aria-label="增加數量">＋</button></span>` : ""}</div>
     ${p.warning ? `<p class="warn">⚠️ ${esc(p.warning)}</p>` : ""}
     <h3>怎麼認</h3><p>${esc(p.tips)}</p><h3>為什麼推薦</h3><p>${esc(p.reason)}</p>

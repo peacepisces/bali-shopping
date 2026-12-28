@@ -1,4 +1,4 @@
-import { pickDefaultDate, isWanted, isInBali } from "./logic.js";
+import { pickDefaultDate, isWanted, isWifePick, setWanted, isInBali } from "./logic.js";
 import { loadList, saveList } from "./list.js";
 import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
 import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
@@ -54,7 +54,14 @@ function refresh(id) {
 
 const actions = {
   setBought(id, on) { on ? (state.list.bought[id] = true) : delete state.list.bought[id]; refresh(id); },
-  setWant(id, qty) { qty > 0 ? (state.list.want[id] = qty) : delete state.list.want[id]; refresh(id); },
+  toggleWant(id) {
+    const p = state.products.find((x) => x.id === id);
+    const on = !isWanted(p, state.list);
+    state.list = setWanted(p, state.list, on);
+    if (p.wifePick) toast(on ? "已放回想買清單" : "已移到「不買了」，隨時可以放回來");
+    refresh(id);
+  },
+  setQty(id, qty) { state.list.want[id] = qty; refresh(id); },
   selectStore(id) { state.openStore = id; openStore(view, state, true); },
 };
 
@@ -100,7 +107,7 @@ function exportCsv() {
   const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines = [["想買", "數量", "已買到", "老婆想買", "分類", "品牌", "商品", "價格參考", "哪裡買", "怎麼認", "注意"], ...state.products.map((p) => {
     const w = isWanted(p, state.list);
-    return [w ? "V" : "", w ? state.list.want[p.id] || 1 : "", state.list.bought[p.id] ? "V" : "", p.wifePick ? "V" : "", p.category, p.brand, p.name, p.priceDisplay, p.channel, p.tips, p.warning];
+    return [w ? "V" : "", w ? state.list.want[p.id] || 1 : "", state.list.bought[p.id] ? "V" : "", isWifePick(p, state.list) ? "V" : "", p.category, p.brand, p.name, p.priceDisplay, p.channel, p.tips, p.warning];
   })];
   const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.map((l) => l.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" }));
   Object.assign(document.createElement("a"), { href: url, download: "bali-shopping.csv" }).click();
@@ -119,9 +126,9 @@ document.addEventListener("click", (e) => {
   ({
     detail: () => { const p = state.products.find((x) => x.id === id); openSheet(() => detailSheet(p, state)); },
     bought: () => actions.setBought(id, !state.list.bought[id]),
-    want: () => actions.setWant(id, qty ? 0 : 1),
-    plus: () => actions.setWant(id, (qty || 1) + 1),
-    less: () => actions.setWant(id, Math.max(1, (qty || 1) - 1)),
+    want: () => actions.toggleWant(id),
+    plus: () => actions.setQty(id, (qty || 1) + 1),
+    less: () => actions.setQty(id, Math.max(1, (qty || 1) - 1)),
     "to-filters": () => scrollTo({ top: 0, behavior: "smooth" }),
     more: () => openSheet(() => moreSheet(state)),
     close: closeSheet,
@@ -137,7 +144,7 @@ document.addEventListener("click", (e) => {
     "toggle-map": () => { state.mapHidden = !state.mapHidden; foldMap(view, state); },
     csv: exportCsv,
     print: () => print(),
-    clear: () => { if (confirm("確定清除所有「想買」和「買到」的勾選？")) { state.list = { want: {}, bought: {} }; saveList(storage, state.list); render(); toast("已清除"); } },
+    clear: () => { if (confirm("確定清除所有勾選，恢復成最初的老婆想買清單？")) { state.list = { want: {}, bought: {}, skip: {} }; saveList(storage, state.list); render(); toast("已清除"); } },
   })[d.action]?.();
 });
 
