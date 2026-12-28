@@ -16,6 +16,8 @@ const state = {
 };
 let sheetHtml = null; // 目前開啟面板的產生函式
 let opener = null;
+let locating = 0; // 定位途中改選日期或分頁時，作廢那次定位
+let today = state.date;
 
 function toast(text) {
   const t = $("#toast");
@@ -59,15 +61,17 @@ function locate() {
   const say = (text) => { const g = $("#geo"); if (g) g.textContent = text; };
   const fail = () => say("無法取得位置。請確認手機有開定位並允許這個網頁使用，或先用日期看。");
   if (!navigator.geolocation) return fail();
+  const turn = ++locating;
   say("定位中…");
   navigator.geolocation.getCurrentPosition(({ coords }) => {
+    if (turn !== locating) return;
     const pos = { lat: coords.latitude, lng: coords.longitude };
-    if (state.tab !== "nearby") return;
     if (!isInBali(pos)) return say("你目前不在峇里島，先用日期看要去的店。");
     state.pos = pos;
+    state.openStore = null;
     say("由近到遠，距離是直線距離。");
     renderList(view, state);
-  }, fail, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }, () => turn === locating && fail(), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 }
 
 function openSheet(html) {
@@ -106,9 +110,9 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-tab],[data-filter],[data-date],[data-action]");
   if (!el) return;
   const d = el.dataset;
-  if (d.tab) { state.tab = d.tab; render(); scrollTo(0, 0); return; }
+  if (d.tab) { locating++; state.tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.filter) { state.filters[d.filter] = d.value; render(); $("#sheetBody").innerHTML = sheetHtml(); return; }
-  if (d.date) { state.date = d.date; state.pos = null; $("#geo").textContent = ""; renderList(view, state); return; }
+  if (d.date) { locating++; state.date = d.date; state.pos = null; state.openStore = null; $("#geo").textContent = ""; renderList(view, state); return; }
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
   ({
@@ -139,6 +143,17 @@ document.addEventListener("input", (e) => {
     $("#twd").textContent = `≈ NT$ ${Math.round((Number($("#idr").value) || 0) * state.rate).toLocaleString()}`;
   }
 });
+
+// 手機常把網頁留在背景，回來時若已換日就跳到當天
+function checkDay() {
+  const now = pickDefaultDate(new Date());
+  if (document.visibilityState !== "visible" || now === today) return;
+  today = now;
+  state.date = now;
+  if (state.tab === "nearby" && state.stores.length) renderList(view, state);
+}
+document.addEventListener("visibilitychange", checkDay);
+addEventListener("pageshow", checkDay);
 
 try {
   const [data, stores] = await Promise.all(["data/products.json", "data/stores.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));

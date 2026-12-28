@@ -13,7 +13,7 @@ const navUrl = (s) => (s.lat === null ? `https://www.google.com/maps/search/?api
 function currentItems(state) {
   const { stores, products, list, pos, date } = state;
   const items = pos
-    ? sortByDistance(stores.filter((s) => !s.offRoute), pos).map((x) => ({ ...x, open: isOpenAt(x.store, new Date()) }))
+    ? sortByDistance(stores.filter((s) => !s.offRoute || s.lat !== null), pos).map((x) => ({ ...x, open: isOpenAt(x.store, new Date()) }))
     : storesForDay(stores, date);
   items.forEach((x) => { x.count = wantedCount(x.store, products, list); });
   if (!pos) items.sort((a, b) => (a.slot.from > b.slot.from) - (a.slot.from < b.slot.from) || (a.open === false) - (b.open === false) || b.count - a.count);
@@ -34,7 +34,7 @@ function storeCard({ store, open, meters, count }, state) {
   const dist = meters != null ? `<span class="dist">${far(meters)}</span>・` : "";
   return `<article class="store ${open === false ? "is-shut" : ""}" data-store="${store.id}">
     <button type="button" class="store-head" data-action="store" aria-expanded="${on}"><span class="num ${count ? "" : "zero"}" aria-label="${count} 項想買">${count}</span>
-    <span class="store-text"><span class="brand">${esc(store.name)}</span><span class="muted">${dist}${hoursText(store.hours)}</span>${status}</span><span class="arrow" aria-hidden="true">▾</span></button>
+    <span class="store-text"><span class="brand">${esc(store.name)}</span><span class="muted">${dist}${hoursText(store.hours)}</span>${status}${state.pos && store.offRoute ? '<span class="tag">不順路</span>' : ""}</span><span class="arrow" aria-hidden="true">▾</span></button>
     <div class="store-body">${on ? storeBody(store, state) : ""}</div></article>`;
 }
 
@@ -43,11 +43,11 @@ export function renderNearby(root, state, actions) {
   root.innerHTML = `<div class="bar days"><button type="button" class="btn" data-action="locate">📍 我附近</button>
     ${DAYS.map((d) => `<button type="button" class="btn day" data-date="${d.date}"><span>${d.label}（${d.week}）</span><small>${d.place}</small></button>`).join("")}</div>
     <p id="geo" role="status"></p><div id="mapBox"><div id="map"></div></div>
-    <div class="map-foot"><span class="muted" id="mapNote">數字是還沒買到的項數。兩指可移動地圖。</span><button type="button" class="btn" data-action="toggle-map"></button></div>
+    <div class="map-foot"><span class="muted" id="mapNote">數字是還沒買到的項數。疊在一起的點一下會放大，兩指可移動。</span><button type="button" class="btn" data-action="toggle-map"></button></div>
     <div id="nearList"></div>`;
   map = createMap(root.querySelector("#map"), actions.selectStore, (ok) => {
     const note = root.querySelector("#mapNote");
-    if (note) note.textContent = ok ? "數字是還沒買到的項數。兩指可移動地圖。" : "地圖載入不了，清單仍可使用";
+    if (note) note.textContent = ok ? "數字是還沒買到的項數。疊在一起的點一下會放大，兩指可移動。" : "地圖載入不了，清單仍可使用";
   });
   foldMap(root, state);
   renderList(root, state);
@@ -57,7 +57,7 @@ export function renderNearby(root, state, actions) {
 export function foldMap(root, state) {
   root.querySelector("#mapBox").hidden = state.mapHidden;
   root.querySelector('[data-action="toggle-map"]').textContent = state.mapHidden ? "打開地圖" : "收起地圖";
-  if (!state.mapHidden) map.resize();
+  if (!state.mapHidden) map.reopen();
 }
 
 export function renderList(root, state) {
@@ -73,7 +73,7 @@ export function renderList(root, state) {
     area = x.store.area;
     return head + storeCard(x, state);
   }).join("");
-  const off = state.stores.filter((s) => s.offRoute).map((store) => ({ store, open: null, count: wantedCount(store, state.products, state.list) }));
+  const off = state.stores.filter((s) => s.offRoute && !(state.pos && s.lat !== null)).map((store) => ({ store, open: null, count: wantedCount(store, state.products, state.list) }));
   root.querySelector("#nearList").innerHTML = `${tip}<div class="seg"><button type="button" class="btn ${state.showAll ? "" : "on"}" data-action="show-wanted" aria-pressed="${!state.showAll}">只看想買的</button><button type="button" class="btn ${state.showAll ? "on" : ""}" data-action="show-all" aria-pressed="${state.showAll}">全部商品</button></div>
     <div id="stores">${cards}</div><section id="offroute"><h3>不順路的店</h3>${off.map((x) => storeCard(x, state)).join("")}</section>`;
 
