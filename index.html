@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#1e4d3b" />
+  <title>峇里島必買圖鑑</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="view"><p class="empty">載入中…</p></main>
+  <nav class="tabs" aria-label="主選單">
+    <button type="button" data-tab="nearby"><span aria-hidden="true">📍</span>附近可買</button>
+    <button type="button" data-tab="products"><span aria-hidden="true">🛍️</span>全部商品</button>
+  </nav>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="詳細內容">
+    <div class="sheet-back" data-action="close"></div>
+    <div class="sheet-box">
+      <button type="button" class="sheet-x" data-action="close" aria-label="關閉">✕</button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

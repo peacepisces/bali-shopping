@@ -1,0 +1,126 @@
+import { pickDefaultDate, isWanted } from "./logic.js";
+import { loadList, saveList } from "./list.js";
+import { renderProducts, renderRows, productRow, summaryHtml, filterSheet, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
+
+const $ = (s) => document.querySelector(s);
+const view = $("#view");
+const sheet = $("#sheet");
+let storage = null;
+try { storage = window.localStorage; } catch { /* 瀏覽器封鎖儲存時，清單只留在這次開啟 */ }
+
+const state = {
+  tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null,
+  list: loadList(storage), products: [], stores: [], avoidList: [],
+  filters: { ...DEFAULT_FILTERS }, search: "", rate: 0.00179,
+};
+let sheetHtml = null; // 目前開啟面板的產生函式
+let opener = null;
+
+function toast(text) {
+  const t = $("#toast");
+  t.textContent = text;
+  t.classList.add("on");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+function render() {
+  document.querySelectorAll("[data-tab]").forEach((b) => (b.dataset.tab === state.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  if (state.tab === "products") renderProducts(view, state);
+  else view.innerHTML = '<p class="empty">附近可買</p>';
+}
+
+// 勾選後只換掉那一列，畫面不會跳動
+function refresh(id) {
+  if (!saveList(storage, state.list)) toast("這支手機無法儲存勾選，關掉網頁後會消失");
+  const p = state.products.find((x) => x.id === id);
+  view.querySelectorAll(`[data-product="${id}"]`).forEach((row) => {
+    const action = row.contains(document.activeElement) && document.activeElement.dataset.action;
+    const box = document.createElement("ul");
+    box.innerHTML = productRow(p, state);
+    const next = box.firstElementChild;
+    row.replaceWith(next);
+    if (action) next.querySelector(`[data-action="${action}"]`)?.focus({ preventScroll: true });
+  });
+  const sum = $("#summary");
+  if (sum) sum.innerHTML = summaryHtml(state);
+  if (sheetHtml) $("#sheetBody").innerHTML = sheetHtml();
+}
+
+const actions = {
+  setBought(id, on) { on ? (state.list.bought[id] = true) : delete state.list.bought[id]; refresh(id); },
+  setWant(id, qty) { qty > 0 ? (state.list.want[id] = qty) : delete state.list.want[id]; refresh(id); },
+};
+
+function openSheet(html) {
+  opener = document.activeElement;
+  sheetHtml = html;
+  $("#sheetBody").innerHTML = html();
+  $(".sheet-box").scrollTop = 0;
+  sheet.classList.add("open");
+  document.body.classList.add("locked");
+  history.pushState({ sheet: true }, "");
+  $(".sheet-x").focus({ preventScroll: true });
+}
+function hideSheet() {
+  if (!sheetHtml) return;
+  sheetHtml = null;
+  sheet.classList.remove("open");
+  document.body.classList.remove("locked");
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+}
+const closeSheet = () => sheetHtml && history.back();
+addEventListener("popstate", hideSheet);
+addEventListener("keydown", (e) => e.key === "Escape" && closeSheet());
+
+function exportCsv() {
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["想買", "數量", "已買到", "老婆想買", "分類", "品牌", "商品", "價格參考", "哪裡買", "怎麼認", "注意"], ...state.products.map((p) => {
+    const w = isWanted(p, state.list);
+    return [w ? "V" : "", w ? state.list.want[p.id] || 1 : "", state.list.bought[p.id] ? "V" : "", p.wifePick ? "V" : "", p.category, p.brand, p.name, p.priceDisplay, p.channel, p.tips, p.warning];
+  })];
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.map((l) => l.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" }));
+  Object.assign(document.createElement("a"), { href: url, download: "bali-shopping.csv" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-tab],[data-filter],[data-action]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.tab) { state.tab = d.tab; render(); scrollTo(0, 0); return; }
+  if (d.filter) { state.filters[d.filter] = d.value; render(); $("#sheetBody").innerHTML = sheetHtml(); return; }
+  const id = d.id || el.closest("[data-product]")?.dataset.product;
+  const qty = state.list.want[id] || 0;
+  ({
+    detail: () => { const p = state.products.find((x) => x.id === id); openSheet(() => detailSheet(p, state)); },
+    bought: () => actions.setBought(id, !state.list.bought[id]),
+    want: () => actions.setWant(id, qty ? 0 : 1),
+    plus: () => actions.setWant(id, (qty || 1) + 1),
+    less: () => actions.setWant(id, Math.max(1, (qty || 1) - 1)),
+    filter: () => openSheet(() => filterSheet(state)),
+    more: () => openSheet(() => moreSheet(state)),
+    "reset-filter": () => { state.filters = { ...DEFAULT_FILTERS }; render(); $("#sheetBody").innerHTML = sheetHtml(); },
+    close: closeSheet,
+    csv: exportCsv,
+    print: () => print(),
+    clear: () => { if (confirm("確定清除所有「想買」和「買到」的勾選？")) { state.list = { want: {}, bought: {} }; saveList(storage, state.list); render(); toast("已清除"); } },
+  })[d.action]?.();
+});
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "search") { state.search = e.target.value; renderRows(view, state); }
+  if (e.target.id === "idr" || e.target.id === "rate") {
+    if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) s.innerHTML = summaryHtml(state); }
+    $("#twd").textContent = `≈ NT$ ${Math.round((Number($("#idr").value) || 0) * state.rate).toLocaleString()}`;
+  }
+});
+
+try {
+  const [data, stores] = await Promise.all(["data/products.json", "data/stores.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
+  Object.assign(state, { products: data.products, avoidList: data.avoidList, rate: data.meta.defaultIdrToTwd, stores });
+  render();
+} catch {
+  view.innerHTML = '<p class="empty">資料載入失敗。請確認網路後重新整理。</p>';
+}
+document.body.dataset.ready = "1";
