@@ -1,16 +1,16 @@
 {
  "meta": {
   "title": "2026 峇里島必買超市＆伴手禮圖鑑",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "defaultIdrToTwd": 0.00179,
   "exchangeRateNote": "參考 2026/12/24 匯率：100,000 IDR ≈ NT$179（NT$1 ≈ Rp 558）",
-  "totalCount": 63,
+  "totalCount": 64,
   "tierDefinitions": {
    "must": "超高人氣必買（4 個以上來源／IG／Threads／行程筆記一致推薦）",
    "popular": "多人推薦（2–3 個來源推薦）",
    "pick": "在地特色精選（單一口碑／當地導遊推薦／特定通路線）"
   },
-  "wifePickCount": 40
+  "wifePickCount": 41
  },
  "products": [
   {
@@ -840,6 +840,29 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/roma-malkist.webp",
+   "perishable": false
+  },
+  {
+   "id": "nola-choco-chips",
+   "category": "零食與堅果餅乾",
+   "brand": "Nola",
+   "name": "Choco Chips 巧克力豆餅乾 75g",
+   "tier": "pick",
+   "tierLabel": "在地特色精選",
+   "sourceCount": 1,
+   "sources": [
+    "YouTube 淇淇快樂實驗室"
+   ],
+   "channel": "各大超市 / 便利商店",
+   "priceDisplay": "印尼網購約 Rp 26,000–31,500／包",
+   "priceIdrEstimate": 31500,
+   "priceTwdNote": "折合約 NT$47–56，現場標價為準",
+   "reason": "影片裡說的「很好吃的軟餅乾」：奶油香、帶一點點鹹，她後悔沒多囤幾包。用紅米、糙米、燕麥、奇亞籽和亞麻籽做的，蠻有飽足感。",
+   "tips": "認明黃色夾鏈袋、橘色底邊，上面寫 Nola 和 CHOCO CHIPS。影片中先在便利商店買到，隔天在超市又看到；不一定每家都有，看到就先買。另一款白盒的 Choco Madness 她說很難吃，別拿錯。",
+   "warning": "含牛奶成分；生產設備也處理堅果，過敏的人要注意。",
+   "wifePick": true,
+   "channelType": "supermarket",
+   "image": "images/nola-choco-chips.webp",
    "perishable": false
   },
   {
