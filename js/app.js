@@ -3,6 +3,7 @@ import { loadList, saveList, loadBackup, saveBackup } from "./list.js";
 import { encodeList, decodeList, mergeList } from "./share.js";
 import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, shareSheet, receiveSheet, DEFAULT_FILTERS } from "./products-view.js";
 import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
+import { renderRate, refreshRate, rateKey } from "./rate-view.js";
 import { homeSheet } from "./home-view.js";
 import { renderPocket, renderPocketList } from "./pocket-view.js";
 
@@ -32,7 +33,9 @@ function toast(text) {
 
 function render() {
   document.querySelectorAll("[data-tab]").forEach((b) => (b.dataset.tab === state.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  document.body.dataset.view = state.tab;
   if (state.tab === "products") renderProducts(view, state);
+  else if (state.tab === "rate") renderRate(view, toast);
   else if (state.tab === "pocket") renderPocket(view, state, actions);
   else renderNearby(view, state, actions);
 }
@@ -159,7 +162,14 @@ function hideSheet() {
 }
 const closeSheet = () => sheetHtml && history.back();
 addEventListener("popstate", hideSheet);
-addEventListener("keydown", (e) => e.key === "Escape" && closeSheet());
+addEventListener("keydown", (e) => { if (sheetHtml) { if (e.key === "Escape") closeSheet(); } else if (state.tab === "rate") rateKey(e); });
+
+function openRate() {
+  state.tab = "rate";
+  render();
+  addEventListener("popstate", () => setTimeout(() => scrollTo(0, 0), 60), { once: true }); // 瀏覽器會還原原本的捲動位置
+  closeSheet();
+}
 
 // 用 LINE 開連結時改用手機平常的瀏覽器，勾選才會存在同一個地方
 const listLink = () => `${location.origin}${location.pathname}?openExternalBrowser=1#list=${encodeList(state.list)}`;
@@ -236,6 +246,8 @@ document.addEventListener("click", (e) => {
     prev: () => step(-1),
     next: () => step(1),
     "home-check": openHome,
+    "open-rate": openRate,
+    "rate-refresh": () => refreshRate(true),
     close: closeSheet,
     locate,
     store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state);
@@ -262,10 +274,6 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "sort") { state.filters.sort = e.target.value; renderRows(view, state); }
   if (e.target.id === "note") actions.setNote(e.target.dataset.id, e.target.value);
   if (e.target.id === "search") { state.search = e.target.value; renderRows(view, state); }
-  if (e.target.id === "idr" || e.target.id === "rate") {
-    if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) { s.innerHTML = summaryHtml(state); renderRows(view, state); } }
-    $("#twd").textContent = `≈ NT$ ${Math.round((Number($("#idr").value) || 0) * state.rate).toLocaleString()}`;
-  }
 });
 
 // 手機常把網頁留在背景，回來時若已換日就跳到當天
@@ -308,7 +316,7 @@ function showNext() {
   useData(next);
   next = null;
   if (first || state.tab === "products") render();
-  else (state.tab === "pocket" ? renderPocketList : renderList)(view, state);
+  else if (state.tab !== "rate") (state.tab === "pocket" ? renderPocketList : renderList)(view, state);
   scrollTo(0, y);
   toast("商品清單已更新");
 }

@@ -2,7 +2,7 @@
 const PREFIX = "bali-2026-";
 const VERSION = "v1";
 const CACHE = PREFIX + VERSION;
-const SHELL = ["./", "css/style.css", "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js", "js/app.js", "js/home-view.js", "js/list.js", "js/logic.js", "js/map.js", "js/nearby-view.js", "js/pocket-view.js", "js/products-view.js", "js/share.js", "js/trip.js", "data/products.json", "data/stores.json", "data/places.json"];
+const SHELL = ["./", "css/style.css", "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js", "js/app.js", "js/calc.js", "js/home-view.js", "js/list.js", "js/logic.js", "js/map.js", "js/nearby-view.js", "js/pocket-view.js", "js/products-view.js", "js/rate-view.js", "js/share.js", "js/trip.js", "data/products.json", "data/stores.json", "data/places.json"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
