@@ -1,6 +1,7 @@
 import { pickDefaultDate, isWanted, isWifePick, setWanted, isInBali } from "./logic.js";
-import { loadList, saveList } from "./list.js";
-import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, DEFAULT_FILTERS } from "./products-view.js";
+import { loadList, saveList, loadBackup, saveBackup } from "./list.js";
+import { encodeList, decodeList, mergeList } from "./share.js";
+import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, shareSheet, receiveSheet, DEFAULT_FILTERS } from "./products-view.js";
 import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
 
 const $ = (s) => document.querySelector(s);
@@ -11,7 +12,7 @@ try { storage = window.localStorage; } catch { /* 瀏覽器封鎖儲存時，清
 
 const state = {
   tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null, openStore: null, mapHidden: false, folds: {},
-  list: loadList(storage), products: [], stores: [], avoidList: [],
+  list: loadList(storage), backup: loadBackup(storage), products: [], stores: [], avoidList: [],
   filters: { ...DEFAULT_FILTERS }, search: "", rate: 0.00179,
 };
 let sheetHtml = null; // 目前開啟面板的產生函式
@@ -34,7 +35,7 @@ function render() {
 }
 
 // 勾選後只換掉那一列，畫面不會跳動
-function refresh(id) {
+function refreshRow(id) {
   if (!saveList(storage, state.list)) toast("這支手機無法儲存勾選，關掉網頁後會消失");
   const p = state.products.find((x) => x.id === id);
   view.querySelectorAll(`[data-product="${id}"]`).forEach((row) => {
@@ -45,6 +46,10 @@ function refresh(id) {
     row.replaceWith(next);
     if (action) next.querySelector(`[data-action="${action}"]`)?.focus({ preventScroll: true });
   });
+}
+
+function refresh(id) {
+  refreshRow(id);
   if (state.tab === "nearby") updateStats(view, state);
   else updateTierCounts(view, state);
   const sum = $("#summary");
@@ -62,6 +67,8 @@ const actions = {
     refresh(id);
   },
   setQty(id, qty) { state.list.want[id] = qty; refresh(id); },
+  // 打字時不重畫面板，注音選字才不會中斷
+  setNote(id, text) { text.trim() ? (state.list.note[id] = text) : delete state.list.note[id]; refreshRow(id); },
   selectStore(id) { state.openStore = id; openStore(view, state, true); },
 };
 
@@ -103,11 +110,53 @@ const closeSheet = () => sheetHtml && history.back();
 addEventListener("popstate", hideSheet);
 addEventListener("keydown", (e) => e.key === "Escape" && closeSheet());
 
+// 用 LINE 開連結時改用手機平常的瀏覽器，勾選才會存在同一個地方
+const listLink = () => `${location.origin}${location.pathname}?openExternalBrowser=1#list=${encodeList(state.list)}`;
+
+async function sendLink() {
+  try {
+    await navigator.share({ title: "峇里島購物清單", url: listLink() });
+  } catch (e) {
+    if (e.name !== "AbortError") copyLink();
+  }
+}
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(listLink());
+    toast("已複製，到 LINE 貼給對方");
+  } catch {
+    $("#linkBox").hidden = false;
+    $("#link").select();
+  }
+}
+
+let incoming = null;
+function receiveList() {
+  const text = location.hash.match(/^#list=(.*)/)?.[1];
+  if (text === undefined) return;
+  history.replaceState(null, "", location.pathname); // 重新整理時不再問一次
+  incoming = decodeList(text, state.products);
+  if (!incoming) return toast("連結不完整，請對方再傳一次");
+  openSheet(() => receiveSheet(state, incoming));
+}
+addEventListener("hashchange", () => state.products.length && receiveList());
+
+function useList(list, backup, text) {
+  state.list = list;
+  state.backup = backup;
+  saveBackup(storage, backup);
+  const saved = saveList(storage, list);
+  state.tab = "products";
+  render();
+  closeSheet();
+  toast(saved ? text : "這支手機無法儲存勾選，關掉網頁後會消失");
+}
+
 function exportCsv() {
   const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = [["想買", "數量", "已買到", "老婆想買", "分類", "品牌", "商品", "價格參考", "哪裡買", "怎麼認", "注意"], ...state.products.map((p) => {
+  const lines = [["想買", "數量", "已買到", "老婆想買", "分類", "品牌", "商品", "價格參考", "哪裡買", "怎麼認", "注意", "備註"], ...state.products.map((p) => {
     const w = isWanted(p, state.list);
-    return [w ? "V" : "", w ? state.list.want[p.id] || 1 : "", state.list.bought[p.id] ? "V" : "", isWifePick(p, state.list) ? "V" : "", p.category, p.brand, p.name, p.priceDisplay, p.channel, p.tips, p.warning];
+    return [w ? "V" : "", w ? state.list.want[p.id] || 1 : "", state.list.bought[p.id] ? "V" : "", isWifePick(p, state.list) ? "V" : "", p.category, p.brand, p.name, p.priceDisplay, p.channel, p.tips, p.warning, state.list.note[p.id]];
   })];
   const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.map((l) => l.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" }));
   Object.assign(document.createElement("a"), { href: url, download: "bali-shopping.csv" }).click();
@@ -124,7 +173,7 @@ document.addEventListener("click", (e) => {
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
   ({
-    detail: () => { const p = state.products.find((x) => x.id === id); openSheet(() => detailSheet(p, state)); },
+    detail: () => { const p = state.products.find((x) => x.id === id); openSheet(() => detailSheet(p, state)); if (e.target.closest("[data-note]")) { $("#note").focus(); $("#note").scrollIntoView({ block: "center" }); } },
     bought: () => actions.setBought(id, !state.list.bought[id]),
     want: () => actions.toggleWant(id),
     plus: () => actions.setQty(id, (qty || 1) + 1),
@@ -142,14 +191,20 @@ document.addEventListener("click", (e) => {
     "show-all": () => { state.showAll = true; renderList(view, state); },
     "show-wanted": () => { state.showAll = false; renderList(view, state); },
     "toggle-map": () => { state.mapHidden = !state.mapHidden; foldMap(view, state); },
+    share: () => openSheet(() => shareSheet(state, listLink(), !!navigator.share)),
+    "send-link": sendLink,
+    "copy-link": copyLink,
+    "take-list": () => useList(mergeList(state.list, incoming), state.list, "已套用。要復原，按「更多」"),
+    "undo-list": () => useList({ want: {}, bought: {}, skip: {}, note: {}, ...state.backup }, null, "已復原"),
     csv: exportCsv,
     print: () => print(),
-    clear: () => { if (confirm("確定清除所有勾選，恢復成最初的老婆想買清單？")) { state.list = { want: {}, bought: {}, skip: {} }; saveList(storage, state.list); render(); toast("已清除"); } },
+    clear: () => { if (confirm("確定清除所有勾選，恢復成最初的老婆想買清單？備註會保留。")) { state.list = { want: {}, bought: {}, skip: {}, note: state.list.note }; saveList(storage, state.list); render(); toast("已清除"); } },
   })[d.action]?.();
 });
 
 document.addEventListener("input", (e) => {
   if (e.target.id === "sort") { state.filters.sort = e.target.value; renderRows(view, state); }
+  if (e.target.id === "note") actions.setNote(e.target.dataset.id, e.target.value);
   if (e.target.id === "search") { state.search = e.target.value; renderRows(view, state); }
   if (e.target.id === "idr" || e.target.id === "rate") {
     if (e.target.id === "rate") { state.rate = Number(e.target.value) || 0.00179; const s = $("#summary"); if (s) { s.innerHTML = summaryHtml(state); renderRows(view, state); } }
@@ -174,6 +229,7 @@ try {
   const [data, stores] = await Promise.all(["data/products.json", "data/stores.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
   Object.assign(state, { products: data.products, avoidList: data.avoidList, rate: data.meta.defaultIdrToTwd, stores });
   render();
+  receiveList();
 } catch {
   view.innerHTML = '<p class="empty">資料載入失敗。請確認網路後重新整理。</p>';
 }
