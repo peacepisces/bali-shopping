@@ -53,7 +53,11 @@
    "merubali-cocoflat"
   ],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.64928,115.13765",
-  "icon": "🏪"
+  "icon": "🏪",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
  },
  {
   "id": "pepito-batu-bolong",
@@ -124,7 +128,11 @@
    "lapis-legit-cake"
   ],
   "source": "https://www.openstreetmap.org/node/5835409888",
-  "icon": "🛒"
+  "icon": "🛒",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
  },
  {
   "id": "guardian-batu-bolong",
@@ -172,7 +180,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.653514,115.13237",
-  "icon": "🧴"
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "常被當作「平價版 Aesop」",
+  "memo": "源自印尼峇里島（2000 年創立）的天然植萃保養品牌，主打純素、無動物實驗與草本 SPA 香氣，在網路上常被拿來當作「平價版 Aesop」的參考選擇。"
  },
  {
   "id": "secret-garden-canggu",
@@ -189,7 +201,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.660046,115.139746",
-  "icon": "🌸"
+  "icon": "🌸",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "香味推 Garden Noir、晚香玉系或柑橘調",
+  "memo": "護手霜與身體乳\n香味推Garden Noir、晚香玉系或柑橘調"
  },
  {
   "id": "utama-spice-canggu",
@@ -226,7 +242,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.648311,115.138607",
-  "icon": "🍫"
+  "icon": "🍫",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "精品巧克力，可以試吃",
+  "memo": "可以試吃\n精品巧克力"
  },
  {
   "id": "alive-canggu",
@@ -267,7 +287,11 @@
    "bali-incense-sticks"
   ],
   "source": "https://www.openstreetmap.org/node/5613723877",
-  "icon": "🛍️"
+  "icon": "🛍️",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
  },
  {
   "id": "isha-canggu",
@@ -285,7 +309,11 @@
   "confirmed": [],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.652531,115.128191",
-  "icon": "🧴"
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "推身體乳、護唇膏，黑色保濕更好",
+  "memo": "推身體乳\n護唇膏，黑色保濕更好"
  },
  {
   "id": "onuka",
@@ -303,7 +331,11 @@
   "confirmed": [],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.660859,115.14686",
-  "icon": "🍫"
+  "icon": "🍫",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "主打在地可可巧克力與咖啡",
+  "memo": "主打在地可可巧克力與咖啡"
  },
  {
   "id": "coco-ubud",
@@ -446,7 +478,11 @@
    "lapis-legit-cake"
   ],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.524444,115.264961",
-  "icon": "🛒"
+  "icon": "🛒",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "瓶裝水、餅乾、零食",
+  "memo": "連鎖超市，適合買瓶裝水、餅乾與日常零食"
  },
  {
   "id": "pepito-andong",
@@ -562,7 +598,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.508301,115.261825",
-  "icon": "🧴"
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "天然護唇膏、潤唇系列",
+  "memo": "天然護唇膏 / 潤唇系列 (Lemonhead Lip Smack / Lip Hydrate)\n\n起源於峇里島東部 Karangasem 的 Jasri 小漁村，最早是由小型團隊製作冷壓椰子油手工皂，後來逐步發展成臉部、身體、頭髮與 SPA 用品等完整產品線。20% 的營收直接分配給員工，並強調希望透過企業發展帶動 Jasri 當地社區。"
  },
  {
   "id": "oemah-herborist",
@@ -583,7 +623,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.507094,115.263287",
-  "icon": "🧴"
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "雞蛋花護手霜不錯，約 70–80 元台幣",
+  "memo": "雞蛋花香味的護手霜不錯，大概7-80元台幣，很特別，味道很舒服\n\nLulur Tradisional Bali 傳統峇里島磨砂膏 —— 溫和去角質，讓肌膚光滑細緻\nBody Butter 身體乳霜 —— 滋潤度加倍，保護肌膚不受陽光傷害，香味選擇豐富\nEssential Oils 精油 —— 提振精神、放鬆身心，讓旅途更愉悅\n蘆薈凝膠 —— 舒緩曬後肌膚，補水保濕\n\nHerborist佰草集是一個源自印尼的本土護膚品牌，以峇里島傳統SPA概念為靈感，結合當地的天然草本成分，為肌膚帶來純淨呵護。品牌成立於2013年，憑藉親民的價格與優質產品，迅速成為印尼女性的愛用選擇，並受到遊客的青睞。"
  },
  {
   "id": "secret-garden-ubud",
@@ -603,7 +647,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.507495,115.262131",
-  "icon": "🌸"
+  "icon": "🌸",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "香味推 Garden Noir、晚香玉系或柑橘調",
+  "memo": "護手霜與身體乳\n香味推Garden Noir、晚香玉系或柑橘調\n經典香味 Frangipani Bali 將雞蛋花的清香、濃郁的奶油椰子與優雅的白花香融合在一起"
  },
  {
   "id": "utama-spice-ubud",
@@ -643,7 +691,11 @@
   ],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.506187,115.262639",
-  "icon": "🍫"
+  "icon": "🍫",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "精品巧克力，可以試吃",
+  "memo": "精品巧克力，可以試吃"
  },
  {
   "id": "kou-cuisine",
@@ -669,8 +721,8 @@
   "id": "ubud-art-market",
   "name": "烏布藝術市場",
   "area": "ubud",
-  "lat": -8.50654,
-  "lng": 115.26165,
+  "lat": -8.507224,
+  "lng": 115.262789,
   "hours": [
    "10:00",
    "17:00"
@@ -682,8 +734,12 @@
   "maybe": [
    "bali-incense-sticks"
   ],
-  "source": "https://www.openstreetmap.org/node/5633924622",
-  "icon": "🛍️"
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.507224,115.262789",
+  "icon": "🛍️",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
  },
  {
   "id": "falala-ubud",
@@ -701,7 +757,11 @@
   "confirmed": [],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.523468,115.263248",
-  "icon": "🍫"
+  "icon": "🍫",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "手工巧克力，入口即化",
+  "memo": "2020 年 4 月 10 日由一對來自烏布的年輕情侶創立\n採用傳統手工製作技藝，擁有獨家秘方，並嚴選新鮮優質的可可原料。 可可豆來自峇裡島的可可種植園，Falala 巧克力的製作團隊將加入獨家秘製配方，讓每一顆巧克力都口感細膩，入口即化"
  },
  {
   "id": "bazaar-keramik",
@@ -719,7 +779,11 @@
   "confirmed": [],
   "maybe": [],
   "source": "https://www.google.com/maps/search/?api=1&query=-8.532221,115.271803",
-  "icon": "🍽️"
+  "icon": "🍽️",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
  },
  {
   "id": "bintang-seminyak",
@@ -848,5 +912,351 @@
   "maybe": [],
   "source": "https://www.republicofsoap.com/",
   "icon": "🧼"
+ },
+ {
+  "id": "utama-spice-gootama",
+  "name": "Utama Spice Gootama 街",
+  "area": "ubud",
+  "lat": -8.50925,
+  "lng": 115.26411,
+  "hours": null,
+  "address": "",
+  "note": "天然保養品牌門市。",
+  "offRoute": false,
+  "confirmed": [
+   "utama-spice"
+  ],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.50925,115.26411",
+  "icon": "🌿",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "可以看看護唇膏",
+  "memo": "可以看看護唇膏\n\n來自峇里島烏布的天然保養品牌，創立於 1989 年，品牌的理念與峇里島傳統草藥療法及植物運用有關。"
+ },
+ {
+  "id": "sensatia-ubud-2",
+  "name": "Sensatia Botanicals 猴林路二店",
+  "area": "ubud",
+  "lat": -8.510857,
+  "lng": 115.261219,
+  "hours": null,
+  "address": "",
+  "note": "品牌門市。",
+  "offRoute": false,
+  "confirmed": [
+   "sensatia-botanicals"
+  ],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.510857,115.261219",
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "天然護唇膏、潤唇系列",
+  "memo": "天然護唇膏 / 潤唇系列 (Lemonhead Lip Smack / Lip Hydrate)\n\n起源於峇里島東部 Karangasem 的 Jasri 小漁村，最早是由小型團隊製作冷壓椰子油手工皂，後來逐步發展成臉部、身體、頭髮與 SPA 用品等完整產品線。20% 的營收直接分配給員工，並強調希望透過企業發展帶動 Jasri 當地社區。"
+ },
+ {
+  "id": "falala-ubud-center",
+  "name": "Falala Chocolate 烏布市區",
+  "area": "ubud",
+  "lat": -8.507037,
+  "lng": 115.263002,
+  "hours": null,
+  "address": "",
+  "note": "在烏布市場旁。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.507037,115.263002",
+  "icon": "🍫",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "手工巧克力，入口即化",
+  "memo": "2020 年 4 月 10 日由一對來自烏布的年輕情侶創立\n採用傳統手工製作技藝，擁有獨家秘方，並嚴選新鮮優質的可可原料。 可可豆來自峇裡島的可可種植園，Falala 巧克力的製作團隊將加入獨家秘製配方，讓每一顆巧克力都口感細膩，入口即化"
+ },
+ {
+  "id": "berawa-sunset-market",
+  "name": "Berawa Sunset Market",
+  "area": "canggu",
+  "lat": -8.669338,
+  "lng": 115.141614,
+  "hours": null,
+  "address": "",
+  "note": "市集，關門時間沒查到。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.669338,115.141614",
+  "icon": "🛍️",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "下午 3 點開始，逛完走去海邊看夕陽",
+  "memo": "11/28 開幕啦！每天下午 3 點開始營業，初期就有 35 個攤位，藝術品、服飾、吃的喝的通通有！\n\n太陽還高掛的時候先慢慢逛、找點好吃的，等天色開始變漂亮，直接往 Berawa 海灘走過去！灰黑色沙灘配夕陽，這個傍晚也太會安排了吧！🌅"
+ },
+ {
+  "id": "tropicalife-canggu",
+  "name": "Tropicalife 市集",
+  "area": "canggu",
+  "lat": -8.651242,
+  "lng": 115.134018,
+  "hours": null,
+  "address": "",
+  "note": "在 Love Anchor 旁邊。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.651242,115.134018",
+  "icon": "🛍️",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "露天創意市集，在地手作和小吃",
+  "memo": "（又稱 Tropicalife Bazaar）位於 Canggu 的熱鬧街區，是一個充滿海島風情的露天創意市集與文創空間。 這裡匯集了當地特色的獨立品牌、精美手工藝品、海島風格服飾以及各式美味小吃。它完美展現了峇里島蓬勃的在地手作與社群活力，是旅客尋找獨特紀念品、感受悠閒度假氛圍的絕佳去處。"
+ },
+ {
+  "id": "blink-ubud",
+  "name": "Blink 飾品 猴林路",
+  "area": "ubud",
+  "lat": -8.507818,
+  "lng": 115.262009,
+  "hours": null,
+  "address": "Jl. Monkey Forest south Ubud Market No.50m, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali",
+  "note": "飾品店。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.507818,115.262009",
+  "icon": "💍",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "波西米亞風飾品",
+  "memo": "波西米亞風飾品"
+ },
+ {
+  "id": "blink-canggu",
+  "name": "Blink 飾品 長谷",
+  "area": "canggu",
+  "lat": -8.652485,
+  "lng": 115.133041,
+  "hours": null,
+  "address": "Jl. Pantai Batu Bolong No.66, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali",
+  "note": "飾品店。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.652485,115.133041",
+  "icon": "💍",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "波西米亞風飾品",
+  "memo": "波西米亞風飾品"
+ },
+ {
+  "id": "isha-ubud",
+  "name": "ISHA Naturals 烏布",
+  "area": "ubud",
+  "lat": -8.505562,
+  "lng": 115.258938,
+  "hours": null,
+  "address": "F7V5+QHG, Gg. Beji, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali",
+  "note": "天然保養品牌門市。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.505562,115.258938",
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "推身體乳、護唇膏，黑色更保濕",
+  "memo": "推身體乳\n護唇膏，黑色更保濕"
+ },
+ {
+  "id": "oaken-lab-canggu",
+  "name": "Oaken Lab 長谷",
+  "area": "canggu",
+  "lat": -8.641086,
+  "lng": 115.130013,
+  "hours": null,
+  "address": "Jl. Pantai Pererenan No.68, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali",
+  "note": "印尼手工香氛品牌。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.641086,115.130013",
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "推沐浴乳",
+  "memo": "印尼手工香氛品牌，2018 年由 Cynthia Wirjono 與 Chris Kerrigan 創立，主要在雅加達與峇里島營運，主打以天然萃取與香氣分子打造小量製作的香水、身體護理與居家香氛\n\n推沐浴乳"
+ },
+ {
+  "id": "oaken-lab-ubud",
+  "name": "Oaken Lab 烏布",
+  "area": "ubud",
+  "lat": -8.494068,
+  "lng": 115.253281,
+  "hours": null,
+  "address": "Jl. Raya Sanggingan, Kedewatan, Kecamatan Ubud, Kabupaten Gianyar, Bali",
+  "note": "印尼手工香氛品牌。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.494068,115.253281",
+  "icon": "🧴",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "推沐浴乳，味道類似 Aesop",
+  "memo": "印尼手工香氛品牌，2018 年由 Cynthia Wirjono 與 Chris Kerrigan 創立，主要在雅加達與峇里島營運，主打以天然萃取與香氣分子打造小量製作的香水、身體護理與居家香氛\n\n味道類似Aesop\n\n推沐浴乳"
+ },
+ {
+  "id": "coco-express-canggu",
+  "name": "Coco Express Padang Linjong",
+  "area": "canggu",
+  "lat": -8.645436,
+  "lng": 115.136121,
+  "hours": null,
+  "address": "",
+  "note": "小超商，補水和零食。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [
+   "silverqueen-cashew",
+   "merubali-coconut-chips",
+   "soffell-spray",
+   "kusuka-cassava",
+   "mie-sedaap",
+   "guribee-snack",
+   "mr-p-peanuts",
+   "gemez-enaak",
+   "beng-beng",
+   "bintang-radler",
+   "aquviva-water",
+   "le-minerale",
+   "kapal-api-coffee",
+   "sariwangi-tea",
+   "entrostop",
+   "cap-lang-oil",
+   "tolak-angin",
+   "kopiko-candy",
+   "qtela-balado",
+   "roma-malkist",
+   "pop-mie",
+   "indomie-mi-goreng",
+   "abc-sambal",
+   "teh-botol-sosro",
+   "cap-badak",
+   "you-c1000",
+   "good-day-capp",
+   "freshcare-press-relax",
+   "teh-cap-botol-slawi",
+   "roma-malkist-belgian",
+   "qtela-tempe-chips",
+   "herborist-lulur-frangipani",
+   "kusuka-talas",
+   "munchys-lexus-chocolate",
+   "mie-sedaap-cup-kari",
+   "minyak-tawon",
+   "merubali-cocoflat"
+  ],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.645436,115.136121",
+  "icon": "🏪",
+  "kind": "shop",
+  "pocket": true,
+  "tip": "",
+  "memo": ""
+ },
+ {
+  "id": "revolver-ubud",
+  "name": "Revolver Coffee 烏布",
+  "area": "ubud",
+  "lat": -8.506834,
+  "lng": 115.262084,
+  "hours": null,
+  "address": "Ubud Main Road No.8, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali",
+  "note": "咖啡店，可以買豆子。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.506834,115.262084",
+  "icon": "☕",
+  "kind": "coffee",
+  "pocket": true,
+  "tip": "咖啡豆一包約 Rp 150,000（250g）",
+  "memo": "Revolver Coffee在峇里島上有多處烘豆廠，每天烘培新鮮豆子。\n\n2012年的Revolver Coffee只有水明漾一間小咖啡館，到現在已經有6間分店，其中包含峇里島國內國外線機場。\n\n購買地點：Revolver Coffee咖啡店、官網\n\n價位：一包約IDR150,000/250g"
+ },
+ {
+  "id": "revolver-canggu",
+  "name": "Revolver Coffee 長谷",
+  "area": "canggu",
+  "lat": -8.653269,
+  "lng": 115.13558,
+  "hours": null,
+  "address": "Jl. Nelayan No.5, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali",
+  "note": "咖啡店，可以買豆子。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.653269,115.13558",
+  "icon": "☕",
+  "kind": "coffee",
+  "pocket": true,
+  "tip": "咖啡豆一包約 Rp 150,000（250g）",
+  "memo": "Revolver Coffee在峇里島上有多處烘豆廠，每天烘培新鮮豆子。\n\n2012年的Revolver Coffee只有水明漾一間小咖啡館，到現在已經有6間分店，其中包含峇里島國內國外線機場。\n\n購買地點：Revolver Coffee咖啡店、官網\n\n價位：一包約IDR150,000/250g"
+ },
+ {
+  "id": "hungry-bird",
+  "name": "Hungry Bird Coffee",
+  "area": "canggu",
+  "lat": -8.656048,
+  "lng": 115.141109,
+  "hours": null,
+  "address": "Jl. Raya Semat No.86, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali",
+  "note": "咖啡店，可以買豆子，也有早餐。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.656048,115.141109",
+  "icon": "☕",
+  "kind": "coffee",
+  "pocket": true,
+  "tip": "包裝插畫超可愛，一包約 Rp 145,000（200g）",
+  "memo": "Hungry Bird Coffee Roastery與峇里島的小農合作種植咖啡，並與烘培師傅合作烘豆。\n\n咖啡店目前只有長谷一間，除了賣咖啡還有賣輕食早餐。很受遊客喜愛。\n\n他們的咖啡豆包裝時常更換，插畫都是店家親自設計，超可愛。\n\n購買地點：（長谷）Hungry Bird Coffee咖啡店、官網\n\n價位：一包約IDR145,000/200g"
+ },
+ {
+  "id": "seniman-coffee",
+  "name": "Seniman Coffee",
+  "area": "ubud",
+  "lat": -8.506734,
+  "lng": 115.265211,
+  "hours": null,
+  "address": "",
+  "note": "咖啡店，可以買豆子，晚上有鹹食。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.506734,115.265211",
+  "icon": "☕",
+  "kind": "coffee",
+  "pocket": true,
+  "tip": "咖啡豆一包約 Rp 198,000（250g）",
+  "memo": "烘豆廠就在店家對面，所以師傅有時候會店內、烘豆廠兩邊奔走。\n\n周邊來來去去的遊客眾多，除了賣咖啡，到晚上還會販售鹹食。\n\n購買地點：（烏布）Seniman Coffee咖啡店、Seniman Coffee Studio官網\n\n價位：一包約IDR 198,000/250g"
+ },
+ {
+  "id": "anomali-ubud",
+  "name": "Anomali Coffee 烏布",
+  "area": "ubud",
+  "lat": -8.508205,
+  "lng": 115.265214,
+  "hours": null,
+  "address": "Jl. Raya Ubud No.88, Petulu, Kecamatan Ubud, Kabupaten Gianyar, Bali",
+  "note": "咖啡店，可以買豆子，也有輕食。",
+  "offRoute": false,
+  "confirmed": [],
+  "maybe": [],
+  "source": "https://www.google.com/maps/search/?api=1&query=-8.508205,115.265214",
+  "icon": "☕",
+  "kind": "coffee",
+  "pocket": true,
+  "tip": "咖啡豆一包約 Rp 104,500（200g）",
+  "memo": "印尼多處自己種植咖啡，從採摘、烘培、製造到包裝，都由Anomali Coffee控管。\n\n在峇里島的庫塔、長谷、烏布、雅加達⋯都有咖啡門市，販售輕食和咖啡飲品。\n\n一包約IDR 104,500/200g"
  }
 ]

@@ -32,12 +32,15 @@ export function storesForDay(stores, date) {
 }
 
 // 把當天的店分成「順路的」（依路線順序）和其他
-export function routeForDay(stores, date) {
+export function routeForDay(stores, date, places = []) {
   const all = storesForDay(stores, date);
-  const stops = DAYS.find((d) => d.date === date).stops.map((stop) => ({ ...stop, items: (stop.stores || []).map((id) => all.find((x) => x.store.id === id)).filter(Boolean) }));
+  const stops = DAYS.find((d) => d.date === date).stops.map((stop) => ({ ...stop, items: (stop.stores || []).map((id) => all.find((x) => x.store.id === id)).filter(Boolean), options: (stop.picks || []).map((id) => places.find((x) => x.id === id)).filter(Boolean).map((store) => ({ store, open: null })) }));
   const planned = new Set(stops.flatMap((s) => s.items));
   return { stops, others: all.filter((x) => !planned.has(x)) };
 }
+
+// 這個地點排在哪幾天，例如「12/31 早餐」
+export const daysOf = (id) => DAYS.flatMap((d) => d.stops.filter((s) => [s.stores, s.picks, s.spots].some((x) => x?.includes(id))).map((s) => `${d.label} ${s.when}`));
 
 export function productsForStore(store, products, list, showAll) {
   const pick = (ids) =>

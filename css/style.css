@@ -65,6 +65,26 @@ main{max-width:680px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)
 .pin{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;font:20px/1 system-ui;border:3px solid var(--palm);box-shadow:0 1px 5px #0007}
 .pin.quiet{border-color:#9aa39d;width:30px;height:30px;font-size:16px}
 .pin.on{border-color:var(--terra-dark);border-width:4px;width:46px;height:46px;font-size:26px}
+.pin.k-eat{border-color:#c2570c}
+.pin.k-spa{border-color:#7e22ce}
+.pin.k-see{border-color:#1d4ed8}
+.pin.k-coffee{border-color:#6f4518}
+.pin.k-money{border-color:#a16207}
+.pocket-map #map{height:46vh}
+.pocket-map .pin:not(.on){width:30px;height:30px;font-size:16px;border-width:2px}
+.areas .btn{flex:1}
+.areas small{font-size:14px;font-weight:600;opacity:.8}
+.pocket-title{padding:10px 0 2px}
+.pocket-title h2{font-size:20px;line-height:1.35}
+#kinds{margin-bottom:10px}
+#pocketList h3{font-size:18px;margin:18px 0 8px}
+#pocketList h3 .muted{margin-left:8px;font-weight:400}
+.wife-tip{display:block;font-size:15px;line-height:1.4;color:var(--pink)}
+.day-tag{background:#e9f0e6;color:var(--palm)}
+.memo{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--pink-bg)}
+.memo b{color:var(--pink)}
+.memo p{white-space:pre-line;font-size:15px;line-height:1.6}
+.stop.meal .no{background:var(--gold-bg);font-size:17px;padding:0}
 .map-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0}
 .map-foot .btn{flex:1}
 #mapNote{margin-bottom:10px;line-height:1.4}

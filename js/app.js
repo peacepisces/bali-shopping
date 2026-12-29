@@ -3,6 +3,7 @@ import { loadList, saveList, loadBackup, saveBackup } from "./list.js";
 import { encodeList, decodeList, mergeList } from "./share.js";
 import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, shareSheet, receiveSheet, DEFAULT_FILTERS } from "./products-view.js";
 import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
+import { renderPocket, renderPocketList } from "./pocket-view.js";
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -12,7 +13,7 @@ try { storage = window.localStorage; } catch { /* 瀏覽器封鎖儲存時，清
 
 const state = {
   tab: "nearby", date: pickDefaultDate(new Date()), showAll: false, pos: null, openStore: null, mapHidden: false, folds: {},
-  list: loadList(storage), backup: loadBackup(storage), products: [], stores: [], avoidList: [],
+  list: loadList(storage), backup: loadBackup(storage), products: [], stores: [], places: [], pocketArea: null, pocketKind: "all", avoidList: [],
   filters: { ...DEFAULT_FILTERS }, search: "", rate: 0.00179,
 };
 let sheetHtml = null; // 目前開啟面板的產生函式
@@ -31,6 +32,7 @@ function toast(text) {
 function render() {
   document.querySelectorAll("[data-tab]").forEach((b) => (b.dataset.tab === state.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   if (state.tab === "products") renderProducts(view, state);
+  else if (state.tab === "pocket") renderPocket(view, state, actions);
   else renderNearby(view, state, actions);
 }
 
@@ -50,7 +52,7 @@ function refreshRow(id) {
 
 function refresh(id) {
   refreshRow(id);
-  if (state.tab === "nearby") updateStats(view, state);
+  if (state.tab !== "products") updateStats(view, state, state.tab === "pocket");
   else updateTierCounts(view, state);
   const sum = $("#summary");
   if (sum) sum.innerHTML = summaryHtml(state);
@@ -85,7 +87,7 @@ function locate() {
     state.pos = pos;
     state.openStore = null;
     say("由近到遠，距離是直線距離。");
-    renderList(view, state);
+    (state.tab === "pocket" ? renderPocketList : renderList)(view, state);
   }, () => turn === locating && fail(), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 }
 
@@ -164,11 +166,13 @@ function exportCsv() {
 }
 
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-tab],[data-filter],[data-date],[data-action]");
+  const el = e.target.closest("[data-tab],[data-filter],[data-date],[data-area],[data-kind],[data-action]");
   if (!el) return;
   const d = el.dataset;
   if (d.tab) { locating++; state.tab = d.tab; render(); scrollTo(0, 0); return; }
   if (d.filter) { state.filters[d.filter] = d.value; renderRows(view, state); el.scrollIntoView({ inline: "nearest", block: "nearest" }); return; }
+  if (d.area) { locating++; state.pocketArea = d.area; state.pos = null; state.openStore = null; $("#geo").textContent = ""; renderPocketList(view, state); return; }
+  if (d.kind) { state.pocketKind = d.kind; state.openStore = null; renderPocketList(view, state); const chip = $(`[data-kind="${d.kind}"]`); chip.focus({ preventScroll: true }); chip.scrollIntoView({ inline: "nearest", block: "nearest" }); return; }
   if (d.date) { locating++; state.date = d.date; state.pos = null; state.openStore = null; state.folds = {}; $("#geo").textContent = ""; renderList(view, state); return; }
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
@@ -226,8 +230,8 @@ document.addEventListener("visibilitychange", checkDay);
 addEventListener("pageshow", checkDay);
 
 try {
-  const [data, stores] = await Promise.all(["data/products.json", "data/stores.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
-  Object.assign(state, { products: data.products, avoidList: data.avoidList, rate: data.meta.defaultIdrToTwd, stores });
+  const [data, stores, places] = await Promise.all(["data/products.json", "data/stores.json", "data/places.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
+  Object.assign(state, { products: data.products, avoidList: data.avoidList, rate: data.meta.defaultIdrToTwd, stores, places });
   render();
   receiveList();
 } catch {

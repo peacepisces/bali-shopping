@@ -4,6 +4,7 @@
 
 - 商品：`data/products.json`，圖片在 `images/`
 - 店家：`data/stores.json`（`confirmed` 確定有賣、`maybe` 可能有賣）
+- 吃的、按摩、景點：`data/places.json`
 - 每天的地區與時段：`js/trip.js`
 
 改完推上 `main`，網站幾分鐘後更新。換掉同名圖片時，把 `sw.js` 的 `VERSION` 加 1。
