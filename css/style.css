@@ -162,3 +162,11 @@ main{max-width:680px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.tabs,#top,.bar,.tick,.share,.empty-note,#mapBox,.map-foot,.seg,#sheet,#toast{display:none!important}.row{break-inside:avoid}}
 @media (max-width:379px){.day{font-size:14px}}
+#sheet h4{font-size:16px;margin:14px 0 4px}
+#sheet h4 .muted{margin-left:8px;font-weight:400}
+#sheet .checks{list-style:none;padding:0}
+.check{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border-bottom:1px solid var(--border);text-align:left;font-size:16px;line-height:1.4}
+.check i{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid #8b948e;border-radius:8px;font-style:normal;color:transparent}
+.check[aria-pressed=true] i{background:var(--palm);border-color:var(--palm);color:#fff}
+.check small{display:block;font-size:14px;color:var(--muted)}
+#homeRules a{display:inline-block;padding:11px 0;color:var(--palm);font-weight:700}

@@ -125,7 +125,9 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/ellips-hair-vitamin.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "膠囊裡是油，放托運最省事。"
   },
   {
    "id": "silverqueen-cashew",
@@ -214,7 +216,8 @@
    "wifePick": true,
    "channelType": "non_supermarket",
    "image": "images/sensatia-botanicals.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "utama-spice",
@@ -242,7 +245,9 @@
    "wifePick": true,
    "channelType": "specialty_or_large",
    "image": "images/utama-spice.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "防蚊噴霧和精油放托運，護唇膏可以手提。"
   },
   {
    "id": "merubali-coconut-chips",
@@ -297,7 +302,8 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/soffell-spray.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "kusuka-cassava",
@@ -325,7 +331,9 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/kusuka-cassava.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "原味、海苔最單純；牛肉口味先看成分。"
   },
   {
    "id": "mie-sedaap",
@@ -350,7 +358,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/mie-sedaap.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
   },
   {
    "id": "bali-soap",
@@ -400,7 +410,8 @@
    "wifePick": false,
    "channelType": "non_supermarket",
    "image": "images/bali-banana.webp",
-   "perishable": true
+   "perishable": true,
+   "pack": "hand"
   },
   {
    "id": "chitato-indomie",
@@ -424,7 +435,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/chitato-indomie.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "看成分有沒有真的肉。"
   },
   {
    "id": "guribee-snack",
@@ -449,7 +462,9 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/guribee-snack.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "海苔最單純；BBQ 口味先看成分。"
   },
   {
    "id": "mr-p-peanuts",
@@ -498,7 +513,9 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/gemez-enaak.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "雞肉口味，看成分有沒有真的肉。"
   },
   {
    "id": "pie-susu-dhian",
@@ -524,7 +541,8 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/pie-susu-dhian.webp",
-   "perishable": true
+   "perishable": true,
+   "pack": "hand"
   },
   {
    "id": "beng-beng",
@@ -574,7 +592,8 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/bintang-radler.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "aquviva-water",
@@ -598,7 +617,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/aquviva-water.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "le-minerale",
@@ -622,7 +642,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/le-minerale.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "excelso-coffee",
@@ -743,7 +764,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/cap-lang-oil.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "玻璃瓶，用衣服包好。"
   },
   {
    "id": "tolak-angin",
@@ -767,7 +790,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/tolak-angin.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "kopiko-candy",
@@ -816,7 +840,9 @@
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/qtela-balado.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "原味最單純；烤肉口味先看成分。"
   },
   {
    "id": "roma-malkist",
@@ -909,7 +935,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/pop-mie.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
   },
   {
    "id": "indomie-mi-goreng",
@@ -932,7 +960,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/indomie-mi-goreng.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
   },
   {
    "id": "abc-sambal",
@@ -956,7 +986,9 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/abc-sambal.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "玻璃瓶，用衣服包好。"
   },
   {
    "id": "kou-cuisine-jam",
@@ -980,7 +1012,9 @@
    "wifePick": false,
    "channelType": "non_supermarket",
    "image": "images/kou-cuisine-jam.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "玻璃罐，用衣服包好。"
   },
   {
    "id": "teh-botol-sosro",
@@ -1003,7 +1037,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/teh-botol-sosro.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "cap-badak",
@@ -1026,7 +1061,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/cap-badak.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "you-c1000",
@@ -1049,7 +1085,8 @@
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/you-c1000.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "here"
   },
   {
    "id": "good-day-capp",
@@ -1095,7 +1132,8 @@
    "tips": "認明綠色長條盒＋圓頭刮痧蓋＋Kayu Putih 字樣",
    "warning": "玻璃滾珠瓶托運記得包好防摔",
    "image": "images/freshcare-press-relax.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "ny-siok-shrimp-crackers",
@@ -1141,7 +1179,8 @@
    "tips": "主要在直營門市販售（建議行程後段購買或請司機順路繞去）",
    "warning": "常溫效期短（約 3–5 天，冷藏 7–10 天），最後 1–2 天再買並手提上機防壓碎",
    "image": "images/pie-susu-asli-enaaak.webp",
-   "perishable": true
+   "perishable": true,
+   "pack": "hand"
   },
   {
    "id": "teh-cap-botol-slawi",
@@ -1233,7 +1272,8 @@
    "tips": "部分大型超市烘焙區或機場伴手禮店也有販售，記得先確認保存期限",
    "warning": "常溫保存約 3 日（冷藏約 7 日），建議最後 1–2 天再購入回台",
    "image": "images/lapis-legit-cake.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "hand"
   },
   {
    "id": "qtela-tempe-chips",
@@ -1279,7 +1319,8 @@
    "tips": "認明深棕外圈＋橘黃色舞者圖案＋綠底雞蛋花圓盒；同系列另有多款熱門香味（Milk 牛奶、Bengkoang 豆薯、Zaitun 橄欖）",
    "warning": "膏狀磨砂膏超過 100ml 限制時務必放入託運行李；勿過度用力揉搓以免刺激",
    "image": "images/herborist-lulur-frangipani.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "kusuka-talas",
@@ -1302,7 +1343,9 @@
    "tips": "認明紫色愛心袋身＋Keripik Talas 字樣；另常見烤牛肉（Sapi Panggang）口味",
    "warning": "袋裝蓬鬆易壓碎，建議裝箱緩衝或當地直接開吃",
    "image": "images/kusuka-talas.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "青檸葉口味最單純；烤牛肉口味先看成分。"
   },
   {
    "id": "munchys-lexus-chocolate",
@@ -1348,7 +1391,9 @@
    "tips": "認明橘黃色杯身＋Kari Spesial 字樣（與袋裝原味乾炒麵 Mi Goreng 為不同口味）",
    "warning": "帶回台灣前務必確認杯內調味包成分不含肉塊等檢疫違禁品",
    "image": "images/mie-sedaap-cup-kari.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
   },
   {
    "id": "minyak-tawon",
@@ -1371,7 +1416,9 @@
    "tips": "分兩大等級：紅印（White Label/Regular）為日常標準版；白印（White Cap/Super/FF）為加強滲透版（價格較高）",
    "warning": "僅限外用絕對不可內服；避開大面積傷口與眼周，幼兒先小範圍測試；玻璃瓶托運記得防撞",
    "image": "images/minyak-tawon.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "玻璃瓶，用衣服包好。"
   },
   {
    "id": "herborist-body-butter",
@@ -1395,7 +1442,8 @@
    "tips": "80g 軟管隨身條裝，認明黃=雞蛋花、橘=椰子、粉=草莓（另有橄欖、芒果、抹茶、巧克力等口味）",
    "warning": "每條 80g 可手提（須裝於 1L 夾鏈袋內計算總量），若大量掃貨建議托運",
    "image": "images/herborist-body-butter.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked"
   },
   {
    "id": "merubali-cocoflat",
@@ -1441,7 +1489,9 @@
    "tips": "認明粉紅色大軟管＋直排桃紅大字 lavojoy；在 Watsons／Guardian／Sociolla 藥妝櫃位最容易找到",
    "warning": "180ml 超過登機 100ml 液體上限，務必放入託運行李",
    "image": "images/lavojoy-body-serum.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "180ml，不能手提。"
   },
   {
    "id": "kerupuk-stick-udang-threads",
@@ -1464,7 +1514,9 @@
    "tips": "在伴手禮店或大型超市認明透明袋身＋酒紅色長標籤「Stick Udang」；另外記得確認是熟食即開即吃還是生餅需油炸",
    "warning": "屬加工水產品（確認不含陸生肉類），帶回台保留完整包裝與成分標示備查",
    "image": "images/kerupuk-stick-udang-threads.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "look",
+   "packNote": "蝦餅可以帶，確認沒有加肉。"
   },
   {
    "id": "secret-garden-perfume",
@@ -1487,7 +1539,9 @@
    "tips": "長谷 Secret Garden House 與烏布門市都可試香（一般超商買不到）",
    "warning": "香水含酒精且玻璃瓶易碎，100ml 款建議託運並防撞打包",
    "image": "images/secret-garden-perfume.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "玻璃瓶，用衣服包好。"
   },
   {
    "id": "republic-of-soap",
@@ -1510,7 +1564,9 @@
    "tips": "門市位於 Jl. Gn. Tangkuban Perahu No.305（Denpasar，週日公休，週六只開到 17:00）",
    "warning": "助曬油為液體玻璃瓶，注意防漏與防摔；一般超商無販售",
    "image": "images/republic-of-soap.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "助曬油放托運，手工皂可以手提。"
   },
   {
    "id": "ibu-bumi-bars",
@@ -1556,7 +1612,9 @@
    "tips": "一般超市無售！官方零售據點包含 Canggu 的 La Brisa Sunday Market、Seminyak 的 Potato Head（Farmacy）及烏布附近的 Sacred Valley；官網部分品項常缺貨",
    "warning": "玻璃滴管瓶務必防撞防漏打包托運；草本濃縮產品屬個人保健用途，若有慢性病或懷孕建議先確認成分",
    "image": "images/tanah-herbal-tincture.webp",
-   "perishable": false
+   "perishable": false,
+   "pack": "checked",
+   "packNote": "含酒精的話，先問航空公司。"
   },
   {
    "id": "bali-incense-sticks",
@@ -1609,9 +1667,9 @@
    "reason": "同款巧克力價格可達市區超市 2 倍，建議 1/5 退房前先在超市補齊。"
   },
   {
-   "item": "黃色袋裝 CHOCO CHIPS 軟餅乾（影片點名「超級難吃」）",
-   "source": "老婆傳的實測影片截圖（第 29–30 張）",
-   "reason": "影片字幕直接標註「這個超級難吃的」（麵粉感重、過濕），已依你的指示自動排除，不列入推薦清單。"
+   "item": "白盒 Choco Madness 軟餅乾",
+   "source": "YouTube 淇淇快樂實驗室",
+   "reason": "影片說「超級難吃」，麵粉感很重又偏濕。別和黃色袋的 Nola Choco Chips 搞混，那款她很推。"
   }
  ]
 }

@@ -1,6 +1,7 @@
 import { isWanted, isWifePick } from "./logic.js";
 import { NOTE_MAX } from "./share.js";
 import { AREA_NAME, VERSION } from "./trip.js";
+import { packOf } from "./home-view.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -105,6 +106,7 @@ export function detailSheet(p, state) {
     ${p.warning ? `<p class="warn">⚠️ ${esc(p.warning)}</p>` : ""}
     <h3>怎麼認</h3><p>${esc(p.tips)}</p><h3>為什麼推薦</h3><p>${esc(p.reason)}</p>
     <h3>哪裡買</h3><p class="muted">${esc(p.channel)}</p>${sure ? `<p><b>確定有賣</b></p><ul>${sure}</ul>` : ""}${maybe ? `<p><b>可能有賣</b></p><ul>${maybe}</ul>` : ""}${sure || maybe ? "" : "<p>行程附近沒有找到固定販售的店。</p>"}
+    <h3>帶回台灣</h3><p>${packOf(p)}${p.packNote ? `<br><span class="muted">${esc(p.packNote)}</span>` : ""}</p>
     <h3>推薦來源</h3><p class="muted">${esc(p.sources.join("、"))}</p>`;
 }
 
@@ -123,7 +125,7 @@ export function receiveSheet({ products }, theirs) {
 }
 
 export function moreSheet({ avoidList, rate, backup }) {
-  return `<h2>更多</h2><h3>印尼盾換台幣</h3><div class="rate"><label for="idr">Rp</label><input id="idr" type="number" inputmode="numeric" min="0" step="1000" value="100000" /><b id="twd">≈ NT$ ${Math.round(100000 * rate)}</b></div>
+  return `<h2>更多</h2><button type="button" class="btn share" data-action="home-check">🧳 回家前檢查</button><h3>印尼盾換台幣</h3><div class="rate"><label for="idr">Rp</label><input id="idr" type="number" inputmode="numeric" min="0" step="1000" value="100000" /><b id="twd">≈ NT$ ${Math.round(100000 * rate)}</b></div>
     <div class="rate" style="margin-top:8px"><label for="rate">匯率</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.00001" value="${rate}" /></div>
     <h3>清單</h3><div class="chips"><button type="button" class="btn" data-action="csv">匯出表格</button><button type="button" class="btn" data-action="print">列印</button><button type="button" class="btn" data-action="clear">清除所有勾選</button>${backup ? '<button type="button" class="btn" data-action="undo-list">復原到套用對方清單之前</button>' : ""}</div>
     <h3>避雷清單</h3><ul>${avoidList.map((a) => `<li><b>${esc(a.item)}</b><br><span class="muted">${esc(a.reason)}</span></li>`).join("")}</ul><p class="muted" style="margin-top:18px">版本 ${VERSION}</p>`;

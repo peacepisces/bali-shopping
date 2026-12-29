@@ -3,6 +3,7 @@ import { loadList, saveList, loadBackup, saveBackup } from "./list.js";
 import { encodeList, decodeList, mergeList } from "./share.js";
 import { renderProducts, renderRows, productRow, summaryHtml, updateTierCounts, detailSheet, moreSheet, shareSheet, receiveSheet, DEFAULT_FILTERS } from "./products-view.js";
 import { renderNearby, renderList, openStore, updateStats, foldMap, showStop } from "./nearby-view.js";
+import { homeSheet } from "./home-view.js";
 import { renderPocket, renderPocketList } from "./pocket-view.js";
 
 const $ = (s) => document.querySelector(s);
@@ -101,6 +102,14 @@ function openSheet(html) {
   history.pushState({ sheet: true }, "");
   $(".sheet-x").focus({ preventScroll: true });
 }
+// 從「更多」進來時換掉內容就好，按返回一樣是關掉面板
+function openHome() {
+  const html = () => homeSheet(state);
+  if (!sheetHtml) return openSheet(html);
+  sheetHtml = html;
+  $("#sheetBody").innerHTML = html();
+  $(".sheet-box").scrollTop = 0;
+}
 function hideSheet() {
   if (!sheetHtml) return;
   sheetHtml = null;
@@ -184,6 +193,7 @@ document.addEventListener("click", (e) => {
     less: () => actions.setQty(id, Math.max(1, (qty || 1) - 1)),
     "to-filters": () => scrollTo({ top: 0, behavior: "smooth" }),
     more: () => openSheet(() => moreSheet(state)),
+    "home-check": openHome,
     close: closeSheet,
     locate,
     store: () => { const s = el.closest("[data-store]").dataset.store; state.openStore = state.openStore === s ? null : s; openStore(view, state);

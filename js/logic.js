@@ -42,6 +42,18 @@ export function routeForDay(stores, date, places = []) {
 // 這個地點排在哪幾天，例如「12/31 早餐」
 export const daysOf = (id) => DAYS.flatMap((d) => d.stops.filter((s) => [s.stores, s.picks, s.spots].some((x) => x?.includes(id))).map((s) => `${d.label} ${s.when}`));
 
+// 今天之後，最後一次能買到的店：先找排進路線的，再找附近的；確定有賣的優先
+export function lastChance(id, stores, date) {
+  const visits = DAYS.filter((d) => d.date >= date).reverse().flatMap((day) => {
+    const { stops, others } = routeForDay(stores, day.date);
+    const mark = (planned) => (x) => ({ day, store: x.store, planned, open: x.open });
+    return [...stops.flatMap((s) => s.items).map(mark(true)), ...others.map(mark(false))].filter((x) => x.open !== false);
+  });
+  const find = (key, planned) => visits.find((v) => v.planned === planned && v.store[key].includes(id));
+  const v = find("confirmed", true) || find("maybe", true) || find("confirmed", false) || find("maybe", false);
+  return v ? { day: v.day, store: v.store, planned: v.planned, sure: v.store.confirmed.includes(id) } : null;
+}
+
 export function productsForStore(store, products, list, showAll) {
   const pick = (ids) =>
     products

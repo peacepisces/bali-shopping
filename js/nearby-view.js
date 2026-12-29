@@ -137,10 +137,11 @@ export function renderList(root, state) {
   const pies = state.pos ? [] : state.products.filter((p) => showPerishableTip(p, state.date) && !state.list.skip[p.id] && !state.list.bought[p.id]);
   const tip = pies.length ? `<p class="tip warn">🥧 這兩天可以買了（效期短）：${pies.map((p) => esc(p.brand)).join("、")}</p>` : "";
   const route = state.pos ? "" : `<h2>${day.label} 週${day.week}<span>${day.title}</span></h2>`;
+  const home = !state.pos && state.date >= "2027-01-04" ? '<button type="button" class="btn share" data-action="home-check">🧳 回家前檢查</button>' : "";
   const list = state.pos ? othersHtml(others, state) : `${stops.map((s) => stopHtml(s, state)).join("")}${planned.length ? "" : '<p class="tip">今天沒有排採買。要補貨的話，看下面附近的店。</p>'}
     ${fold("others", `附近其他店（${others.length} 家）`, showOthers, othersHtml(others, state))}`;
   const off = state.stores.filter((s) => s.offRoute && !(state.pos && s.lat !== null)).map((store) => withStats({ store, open: null }, state));
-  root.querySelector("#nearList").innerHTML = `${route}${tip}<div class="seg"><button type="button" class="btn ${state.showAll ? "" : "on"}" data-action="show-wanted" aria-pressed="${!state.showAll}">只看想買的</button><button type="button" class="btn ${state.showAll ? "on" : ""}" data-action="show-all" aria-pressed="${state.showAll}">全部商品</button></div>
+  root.querySelector("#nearList").innerHTML = `${route}${tip}${home}<div class="seg"><button type="button" class="btn ${state.showAll ? "" : "on"}" data-action="show-wanted" aria-pressed="${!state.showAll}">只看想買的</button><button type="button" class="btn ${state.showAll ? "on" : ""}" data-action="show-all" aria-pressed="${state.showAll}">全部商品</button></div>
     <div id="stores">${list}</div><section id="offroute">${fold("off", `不順路的店（${off.length} 家）`, state.folds.off, off.map((x) => storeCard(x, state)).join(""))}</section>`;
 
   // 有路線時地圖顯示整條路線；定位時是自己和最近三家店
