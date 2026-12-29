@@ -134,6 +134,7 @@ export function receiveSheet({ products }, theirs) {
 export function moreSheet({ avoidList, rate, backup }) {
   return `<h2>更多</h2><button type="button" class="btn share" data-action="home-check">🧳 回家前檢查</button><h3>印尼盾換台幣</h3><div class="rate"><label for="idr">Rp</label><input id="idr" type="number" inputmode="numeric" min="0" step="1000" value="100000" /><b id="twd">≈ NT$ ${Math.round(100000 * rate)}</b></div>
     <div class="rate" style="margin-top:8px"><label for="rate">匯率</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.00001" value="${rate}" /></div>
+    <h3>哪裡買比較便宜</h3><ul id="priceTips"><li><b>機場通常比較貴</b>：有旅客看到同款巧克力是超市的 2 倍（2018 年），先在市區買齊。</li><li><b>超市比超商貴一點</b>：同樣幾樣日用品，Pepito 比 Indomaret 貴約 13%（2023 年）。</li><li><b>烏布和長谷</b>：沒查到哪邊比較貴。</li><li>商品上的價格多半是印尼全國或網購價，峇里島現場可能貴一點。</li></ul>
     <h3>清單</h3><div class="chips"><button type="button" class="btn" data-action="csv">匯出表格</button><button type="button" class="btn" data-action="print">列印</button><button type="button" class="btn" data-action="clear">清除所有勾選</button>${backup ? '<button type="button" class="btn" data-action="undo-list">復原到套用對方清單之前</button>' : ""}</div>
     <h3>避雷清單</h3><ul>${avoidList.map((a) => `<li><b>${esc(a.item)}</b><br><span class="muted">${esc(a.reason)}</span></li>`).join("")}</ul><p class="muted" style="margin-top:18px">版本 ${VERSION}</p>`;
 }

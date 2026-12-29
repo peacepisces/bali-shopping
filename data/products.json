@@ -32,16 +32,17 @@
     "老婆截圖(WaySim IG)"
    ],
    "channel": "各大超市 / 伴手禮店",
-   "priceDisplay": "依現場標價（平價親民）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "高 CP 值伴手禮，適合辦公室分送",
+   "priceDisplay": "約 Rp 45,000（41,000–55,800）／300g",
+   "priceIdrEstimate": 45000,
+   "priceTwdNote": "約 NT$81，印尼網購價。150g 約 Rp 29,000–32,000",
    "reason": "幾乎所有攻略與 YouTube 實測一致點名的不踩雷第一名！大顆花生裹濃郁蒜香微鹹、酥脆不硬，真空包裝好塞行李箱。",
    "tips": "認明透明真空袋＋中央黑白傳統舞者標籤",
    "warning": "",
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/tari-bali-peanuts.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "yava-granola",
@@ -61,16 +62,17 @@
     "老婆標記(同 gobaligo)"
    ],
    "channel": "Pepito / Bintang 等大超市",
-   "priceDisplay": "當地超市單價親民（台灣約 NT$165/袋）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "台灣網購 125g 約 NT$165",
+   "priceDisplay": "約 Rp 32,000（29,900–46,800）／125g",
+   "priceIdrEstimate": 32000,
+   "priceTwdNote": "約 NT$57，印尼網購價。台灣約 NT$165",
    "reason": "你 1/5 Pepito 清單指定款！以峇里島在地腰果搭配全穀燕麥，巧克力香蕉、香草巧克力與青檸辣椒腰果最搶手，當零食或配優格都順口。",
    "tips": "品牌已改名為 YAVA，認明橘底袋身紅色 YAVA 大字；截圖全口味對照：Go'Nola／Granola Puffs（巧克香草）、Granola（巧克香草、巧克香蕉、椰子香蕉、洛神肉桂 Rosella Cinnamon、熱帶水果）、Granola Bites（巧克香蕉）",
    "warning": "",
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/yava-granola.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "maxtea-tarikk",
@@ -88,16 +90,17 @@
     "非凡旅遊"
    ],
    "channel": "各大超市 / 伴手禮店",
-   "priceDisplay": "當地超市比台灣便宜（台灣約 NT$245/袋）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "台灣網購 30 入約 NT$245",
+   "priceDisplay": "約 Rp 85,000（72,000–104,400）／30 包裝",
+   "priceIdrEstimate": 85000,
+   "priceTwdNote": "約 NT$152，印尼網購價。台灣約 NT$245",
    "reason": "你 1/5 Pepito 採買目標！蘇門答臘紅茶融合拉茶工藝，沖泡後茶香濃郁帶綿密奶泡，冷熱皆宜；多位部落客列為經典高回購王。",
    "tips": "認明鮮黃色大包裝 30 入，回程留意行李重量比價",
    "warning": "台灣網購也買得到，行李偏重可先算現場折台幣價差",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/maxtea-tarikk.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "ellips-hair-vitamin",
@@ -176,16 +179,17 @@
     "老婆截圖(部落格)"
    ],
    "channel": "專賣店 / 大超市 / 機場免稅店（非一般小超商）",
-   "priceDisplay": "精品價位，依現場標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "包裝質感高，適合重點送禮",
+   "priceDisplay": "約 Rp 79,000／70g 一片",
+   "priceIdrEstimate": 79000,
+   "priceTwdNote": "約 NT$141，品牌官網價。其他通路 Rp 109,000 以上",
    "reason": "主打 100% 純植物配方與峇里島在地可可豆，民族圖騰包裝華麗體面，多個旅遊網站一致列為必買巧克力代表。",
    "tips": "Dark、Creamy、Vanilla 皆是經典人氣款；口味齊全：不同濃度黑巧克力、海鹽、薄荷、伯爵茶、咖啡摩卡；2022 年由 Pod Chocolate 更名",
    "warning": "一般便利商店較少見，建議在大型超市、專賣店或機場補貨（機場通常較貴）",
    "wifePick": true,
    "channelType": "specialty_or_large",
    "image": "images/junglegold-bali.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "品牌官網價"
   },
   {
    "id": "sensatia-botanicals",
@@ -207,9 +211,9 @@
     "老婆 IG 截圖(香氛保養攻略)"
    ],
    "channel": "Sensatia 專賣門市 / 百貨商場 / 機場（非一般超市）",
-   "priceDisplay": "部落格實測 3 瓶組折合約 NT$2,200",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "相較歐美有機品牌價格合理",
+   "priceDisplay": "約 Rp 155,000／潔面乳 220ml",
+   "priceIdrEstimate": 155000,
+   "priceTwdNote": "約 NT$277，品牌官網價。洗沐 500ml Rp 340,000；海鹽去角質 100ml Rp 135,000",
    "reason": "峇里島代表性全天然有機植萃保養品牌，五星級飯店常用！明星商品茶樹檸檬潔面乳、平衡洗髮精、護唇膏與薰衣草海鹽去角質口碑極佳。",
    "tips": "1/2 逛烏布猴林路即可順道走進冷氣門市試聞挑選；全天然有機植萃，懷孕或哺乳中媽媽及嬰兒可用；熱賣款含茶樹檸檬平衡洗髮精與潔面乳；IG 攻略加碼推薦：柑橘身體乳液、放鬆身體油（薰衣草/柑橘/天竺葵）、香草柑橘護唇膏，以及天然植物牙膏（木炭薄荷）；Threads 網友力推 Lemonhead Lip Smack 護唇膏 15ml（妝前打底超讚；2026/12 電商 Rp 129,000／門市歷史心得約 60k，以現場為準）；IG 攻略另指定 Relaxation Body Scrub 身體去角質",
    "warning": "液體大瓶裝記得托運，非一般小超商販售品項",
@@ -217,7 +221,8 @@
    "channelType": "non_supermarket",
    "image": "images/sensatia-botanicals.webp",
    "perishable": false,
-   "pack": "checked"
+   "pack": "checked",
+   "priceBasis": "品牌官網價"
   },
   {
    "id": "utama-spice",
@@ -236,9 +241,9 @@
     "老婆 IG 截圖(香氛保養攻略)"
    ],
    "channel": "烏布門市 / 猴林路 / 部分大超市 / 機場",
-   "priceDisplay": "平價天然植萃路線，依門市標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "比國際香氛品牌親民許多",
+   "priceDisplay": "約 Rp 66,100／防蚊噴霧 100ml",
+   "priceIdrEstimate": 66100,
+   "priceTwdNote": "約 NT$118，品牌官網價。護唇膏 Rp 32,500；精油 10ml Rp 137,000 起",
    "reason": "烏布起家的天然手工精油品牌，香茅丁香防蚊噴霧 Begone Bug、精油、護唇膏與瑜珈墊噴霧都是高人氣實用品。",
    "tips": "品項眾多，買時看清楚瓶身標籤用途；IG 攻略推薦芳療擴香精油（薰衣草 Lavender、雞蛋花 Frangipani、放鬆 Relaxation）",
    "warning": "防蚊噴霧液體建議放托運",
@@ -247,7 +252,8 @@
    "image": "images/utama-spice.webp",
    "perishable": false,
    "pack": "checked",
-   "packNote": "防蚊噴霧和精油放托運，護唇膏可以手提。"
+   "packNote": "防蚊噴霧和精油放托運，護唇膏可以手提。",
+   "priceBasis": "品牌官網價"
   },
   {
    "id": "merubali-coconut-chips",
@@ -293,9 +299,9 @@
     "老婆截圖(gobaligo)"
    ],
    "channel": "各超商 / 超市 / 藥局（落地即買）",
-   "priceDisplay": "當地不到台幣 100 元（台灣網購 80ml 約 NT$212）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "當地超商便宜很多，落地先買 1 瓶現用",
+   "priceDisplay": "約 Rp 19,600（12,200–23,800）／80ml",
+   "priceIdrEstimate": 19600,
+   "priceTwdNote": "約 NT$35，印尼網購價。台灣約 NT$212",
    "reason": "你清單指定＋YouTube 影片提醒當地蚊子毒、在地防蚊液更對味！含 13% DEET 與保濕配方，花香與甜橙香不黏膩。",
    "tips": "認明透明瓶＋粉紅噴頭（Floral 花香款）；除噴霧型（大面積方便）外另有乳液型（適合塗抹手腳），防護約 4–6 小時，避開臉部與傷口",
    "warning": "雨季登革熱務必勤補；影片建議不用囤太多帶回台灣",
@@ -303,7 +309,8 @@
    "channelType": "supermarket",
    "image": "images/soffell-spray.webp",
    "perishable": false,
-   "pack": "checked"
+   "pack": "checked",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "kusuka-cassava",
@@ -322,9 +329,9 @@
     "老婆截圖(部落格)"
    ],
    "channel": "Indomaret / Alfamart / 大超市",
-   "priceDisplay": "依現場標價（銅板平價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "印尼超市最常見零嘴之一",
+   "priceDisplay": "約 Rp 6,700（5,900–7,500）／60g",
+   "priceIdrEstimate": 6700,
+   "priceTwdNote": "約 NT$12，印尼超商、超市 2026 年定價。180g 約 Rp 17,500",
    "reason": "口感比一般洋芋片更紮實脆口！原味、大蒜、辣味、BBQ 與海苔都廣受好評，在當地配飲料吃超涮嘴。",
    "tips": "袋裝蓬鬆較佔行李體積，建議當地吃或裝袋緩衝；部落格補充主打低油少鹽、口感比洋芋片更脆，推薦原味、牛肉、海苔口味；另有紫袋芋頭脆片（Keripik Talas）",
    "warning": "",
@@ -333,7 +340,8 @@
    "image": "images/kusuka-cassava.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "原味、海苔最單純；牛肉口味先看成分。"
+   "packNote": "原味、海苔最單純；牛肉口味先看成分。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "mie-sedaap",
@@ -349,9 +357,9 @@
     "實測影片"
    ],
    "channel": "Indomaret / 各大超市",
-   "priceDisplay": "依現場標價（平價銅板價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "印尼國民泡麵代表，便宜好吃",
+   "priceDisplay": "約 Rp 3,100／包",
+   "priceIdrEstimate": 3100,
+   "priceTwdNote": "約 NT$6，印尼超商、超市 2026 年定價",
    "reason": "實測激推口感不輸 Indomie，最大賣點是附贈香脆炸紅蔥酥包（Kriuk Kriuk），香氣超有層次。",
    "tips": "認明印有炸雞腿與太陽蛋的白底藍字包裝",
    "warning": "帶回台灣前務必確認成分不含肉塊等檢疫違禁品！",
@@ -360,7 +368,8 @@
    "image": "images/mie-sedaap.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "bali-soap",
@@ -376,16 +385,17 @@
     "Outo"
    ],
    "channel": "各大超市 / 藥妝店 / 機場免稅店",
-   "priceDisplay": "單顆約數十元台幣（依款式與包裝）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "包裝可愛輕巧，送禮極體面",
+   "priceDisplay": "約 Rp 54,000／100g 一塊",
+   "priceIdrEstimate": 54000,
+   "priceTwdNote": "約 NT$97，印尼網購價。三塊組約 Rp 97,000",
    "reason": "峇里島在地冷製工法，含天然甘油與精油，洗後不乾澀；單顆或禮盒裝都很適合當質感伴手禮。",
    "tips": "多種熱帶植物香味可挑，好攜帶不佔空間",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/bali-soap.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "bali-banana",
@@ -401,9 +411,9 @@
     "gobaligo"
    ],
    "channel": "專賣店 / 峇里島機場",
-   "priceDisplay": "依現場標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "近期社群爆紅話題伴手禮",
+   "priceDisplay": "約 Rp 49,500／盒",
+   "priceIdrEstimate": 49500,
+   "priceTwdNote": "約 NT$89，峇里島價格。外送價，門市可能便宜一點；起司口味 Rp 56,000",
    "reason": "蛋糕體濕潤帶天然香蕉香氣，原味香蕉與巧克力口味最熱賣；冷藏後口感更好。",
    "tips": "回程最後 1–2 天再買即可",
    "warning": "部分部落客提醒口味偏甜且常溫保存期限較短（約 3–5 天），不耐甜者斟酌",
@@ -411,7 +421,8 @@
    "channelType": "non_supermarket",
    "image": "images/bali-banana.webp",
    "perishable": true,
-   "pack": "hand"
+   "pack": "hand",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "chitato-indomie",
@@ -426,9 +437,9 @@
     "Kenalice"
    ],
    "channel": "各大超市 / 機場 Travel To Go",
-   "priceDisplay": "依現場標價（平價零嘴）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "話題聯名必拍必吃",
+   "priceDisplay": "約 Rp 11,900／65–68g",
+   "priceIdrEstimate": 11900,
+   "priceTwdNote": "約 NT$21，印尼超商、超市 2026 年定價。促銷約 Rp 8,950",
    "reason": "把爆紅營多炒麵的香蔥與炸紅蔥味神還原到厚切波浪薯片上，鹹香重口味非常有記憶點。",
    "tips": "認明白色袋身搭配紅色 Indomie 標誌",
    "warning": "",
@@ -437,7 +448,8 @@
    "image": "images/chitato-indomie.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "看成分有沒有真的肉。"
+   "packNote": "看成分有沒有真的肉。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "guribee-snack",
@@ -453,9 +465,9 @@
     "老婆截圖(部落格)"
    ],
    "channel": "各大超市 / Alfamart / FamilyMart",
-   "priceDisplay": "依現場標價（銅板平價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "印尼才買得到的區域限定款",
+   "priceDisplay": "約 Rp 8,500（7,500–8,900）／65g",
+   "priceIdrEstimate": 8500,
+   "priceTwdNote": "約 NT$15，印尼超商、超市 2026 年定價",
    "reason": "日本 Calbee 與印尼合作推出的限定款！四層空心酥脆結構，海苔與辣味 BBQ 最受年輕人喜愛。",
    "tips": "海苔款為綠色包裝，印有 4 Lapis 標示；印尼限定 Calbee 玉米脆片（4 層空心），部落客推薦海苔（Rumput Laut）與微辣 BBQ Balado",
    "warning": "",
@@ -464,7 +476,8 @@
    "image": "images/guribee-snack.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "海苔最單純；BBQ 口味先看成分。"
+   "packNote": "海苔最單純；BBQ 口味先看成分。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "mr-p-peanuts",
@@ -479,16 +492,17 @@
     "gobaligo"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（平價小包）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "配啤酒神搭",
+   "priceDisplay": "約 Rp 16,500／80g",
+   "priceIdrEstimate": 16500,
+   "priceTwdNote": "約 NT$30，印尼超商、超市 2026 年定價。常促銷，約 Rp 11,000",
    "reason": "香脆花生外層裹上甜鹹蜂蜜烤製，夾鏈小包裝方便隨身帶，晚上配 Bintang 啤酒剛剛好。",
    "tips": "深藍袋身＋紅底 Mr.P 標誌",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/mr-p-peanuts.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "gemez-enaak",
@@ -504,9 +518,9 @@
     "老婆截圖(WaySim IG)"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（整盒掃貨超划算）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "獨立小包裝，辦公室分送神物",
+   "priceDisplay": "約 Rp 2,600（2,600–3,500）／22g 小包",
+   "priceIdrEstimate": 2600,
+   "priceTwdNote": "約 NT$5，印尼網購價。一箱 80 包約 Rp 85,000–98,000",
    "reason": "東南亞超高人氣免煮乾脆麵，麵體已調味超酥脆，黃色烤雞口味與紫色／黑色香辣／BBQ 都很受歡迎。",
    "tips": "認明小雞圖案，整盒買好塞又好分",
    "warning": "",
@@ -515,7 +529,8 @@
    "image": "images/gemez-enaak.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "雞肉口味，看成分有沒有真的肉。"
+   "packNote": "雞肉口味，看成分有沒有真的肉。",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "pie-susu-dhian",
@@ -532,9 +547,9 @@
     "老婆 Threads 截圖(thereseeya_)"
    ],
    "channel": "各大超市 / 伴手禮店 / 機場",
-   "priceDisplay": "依現場標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "峇里島經典代表甜點",
+   "priceDisplay": "約 Rp 22,000（22,000–25,000）／10 入盒",
+   "priceIdrEstimate": 22000,
+   "priceTwdNote": "約 NT$39，峇里島價格。品牌官網 Rp 22,000，外送較貴",
    "reason": "在地人與觀光客都愛的代表性扁平牛奶塔，酥脆塔皮搭配滑順微甜牛奶蛋餡。",
    "tips": "常溫保存天數短，建議 1/4–1/5 再購入帶回台；除了原味，部分品牌另推巧克力、抹茶、芝士、榴槤等創新口味；機場也有但通常較貴，建議市區買齊；Threads 網友補充：迷你版也非常適合當朋友伴手禮",
    "warning": "盒裝蛋塔易碎，手提上機較穩妥",
@@ -542,7 +557,8 @@
    "channelType": "supermarket",
    "image": "images/pie-susu-dhian.webp",
    "perishable": true,
-   "pack": "hand"
+   "pack": "hand",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "beng-beng",
@@ -583,9 +599,9 @@
     "老婆 IG 截圖(yuna_moda155)"
    ],
    "channel": "Bintang / Pepito / 各超商",
-   "priceDisplay": "參考價：本地 0.5L 平均約 Rp 40,000（320ml 更低）",
-   "priceIdrEstimate": 40000,
-   "priceTwdNote": "Zero 0.0% 促銷約 Rp 14,500/2罐；現場標價為準",
+   "priceDisplay": "約 Rp 25,000（23,700–35,000）／320–330ml",
+   "priceIdrEstimate": 25000,
+   "priceTwdNote": "約 NT$45，峇里島價格。資料較少，僅供參考；外送約 Rp 35,000，飯店餐廳約 Rp 65,000",
    "reason": "YouTube 實測點名「橘子跟蜂蜜口味先跳過，唯獨檸檬 Radler 最清爽好喝」！2.0% 低酒精很適合 12/31 跨年或泳池邊微醺。",
    "tips": "認明紅星下方有黃色橫條 LEMON 字樣；IG 購物影片（yuna_moda155）同步大推「清爽順口」",
    "warning": "跨年夜超商可能提早賣完，建議 12/30–31 白天先冰回 Villa",
@@ -593,7 +609,8 @@
    "channelType": "supermarket",
    "image": "images/bintang-radler.webp",
    "perishable": false,
-   "pack": "here"
+   "pack": "here",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "aquviva-water",
@@ -683,16 +700,17 @@
     "老婆標記(同 gobaligo)"
    ],
    "channel": "Indomaret / 各大超市",
-   "priceDisplay": "依現場標價（平價國民款）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "印尼市占率超高老字號",
+   "priceDisplay": "約 Rp 20,500／Special Mix 10 包裝",
+   "priceIdrEstimate": 20500,
+   "priceTwdNote": "約 NT$37，印尼超商、超市 2026 年定價。促銷約 Rp 17,000–19,000；濾掛款沒查到",
    "reason": "認明金色帆船標誌！Special Mix 帶經典焦香與甜度；怕甜的咖啡控推薦找 Easy Drip（Toraja 濾掛），冰鎮當冷萃很香醇。",
    "tips": "想喝純黑咖啡請認明不含糖字樣（No Sugar / Easy Drip）；100% 天然研磨咖啡粉（非即溶），沖泡靜置 2–3 分鐘讓渣沉澱再喝上半部；推薦 Less Sugar 低糖隨身包（2026/12 電商 10 入約 Rp 23,900）、超商冷藏 Signature 瓶裝（約 Rp 6,600–7,000）及無糖 200g 罐裝 Luwak Blend（約 Rp 145,250–170,000）",
    "warning": "",
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/kapal-api-coffee.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "sariwangi-tea",
@@ -707,16 +725,17 @@
     "nina 2026 指南"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（極平價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "輕巧不佔行李空間",
+   "priceDisplay": "約 Rp 8,000（6,500–10,400）／25 包裝",
+   "priceIdrEstimate": 8000,
+   "priceTwdNote": "約 NT$14，印尼網購價。資料較少，僅供參考",
    "reason": "印尼家庭餐桌常備茶包！帶淡雅茉莉與香草氣息，照當地喝法加冰塊與一點糖就是消暑道地的 Es Teh Manis。",
    "tips": "認明藍色紙盒裝 100% TEH ASLI",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/sariwangi-tea.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "entrostop",
@@ -731,16 +750,17 @@
     "WanderNote"
    ],
    "channel": "藥局 / 便利商店 / 超市",
-   "priceDisplay": "依現場標價（平價常備藥）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "落地備用最安心",
+   "priceDisplay": "約 Rp 11,000（10,360–11,199）／一排 10 錠",
+   "priceIdrEstimate": 11000,
+   "priceTwdNote": "約 NT$20，印尼網購價",
    "reason": "你購物清單指定的「峇里肚救星」！成分含矽酸鋁鎂與果膠，常被旅客用來應對輕微水土不服腹瀉。",
    "tips": "認明黃橘漸層長條盒裝紅字 ENTROSTOP",
    "warning": "若出現高燒、血便或持續劇烈腹瀉，務必立即就醫並留存英文診斷書與收據",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/entrostop.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "cap-lang-oil",
@@ -755,9 +775,9 @@
     "WanderNote"
    ],
    "channel": "各超商 / 超市 / 藥局",
-   "priceDisplay": "當地實惠（台灣網購約 NT$41–103）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "建議落地買 30/60ml 小瓶隨身用",
+   "priceDisplay": "約 Rp 27,000（22,000–32,500）／60ml",
+   "priceIdrEstimate": 27000,
+   "priceTwdNote": "約 NT$48，印尼網購價。台灣約 NT$41–103",
    "reason": "你清單指定的居家旅遊萬用油！擦蚊蟲叮咬、舒緩脹氣、暈車或火山凌晨吹風提神都派得上用場。",
    "tips": "認明淺綠色長頸玻璃瓶＋紅鷹標籤",
    "warning": "玻璃瓶托運記得用衣物包好防破",
@@ -766,7 +786,8 @@
    "image": "images/cap-lang-oil.webp",
    "perishable": false,
    "pack": "checked",
-   "packNote": "玻璃瓶，用衣服包好。"
+   "packNote": "玻璃瓶，用衣服包好。",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "tolak-angin",
@@ -781,9 +802,9 @@
     "印尼國民常備品"
    ],
    "channel": "各超商 / 藥局 / 超市",
-   "priceDisplay": "依現場標價（銅板價單包／盒裝）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "輕巧好送長輩與朋友",
+   "priceDisplay": "約 Rp 58,100（52,290–63,700）／12 包一盒",
+   "priceIdrEstimate": 58100,
+   "priceTwdNote": "約 NT$104，印尼網購價。單包約 Rp 4,500",
    "reason": "印尼家喻戶曉的第一草本飲品！凌晨 3 點巴杜爾火山吹冷風、有點著涼疲憊或輕微消化不良時直飲或溫沖超暖身。",
    "tips": "認明鮮黃色紙盒紅字 TOLAK ANGIN",
    "warning": "不適症狀嚴重時仍應就醫",
@@ -791,7 +812,8 @@
    "channelType": "supermarket",
    "image": "images/tolak-angin.webp",
    "perishable": false,
-   "pack": "checked"
+   "pack": "checked",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "kopiko-candy",
@@ -806,16 +828,17 @@
     "經典伴手禮清單"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "依現場標價（銅板平價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "輕巧隨身提神糖",
+   "priceDisplay": "約 Rp 16,000（12,800–17,900）／175g",
+   "priceIdrEstimate": 16000,
+   "priceTwdNote": "約 NT$29，印尼網購價",
    "reason": "使用真實咖啡萃取物製成，濃郁不假甜，獨立單顆包裝放在隨身包或辦公室抽屜超方便。",
    "tips": "經典原味最耐吃，另有 Cappuccino 款",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/kopiko-candy.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "qtela-balado",
@@ -831,9 +854,9 @@
     "老婆 IG 截圖"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（平價零嘴）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "嗜辣族群推薦試試",
+   "priceDisplay": "約 Rp 7,500／60g",
+   "priceIdrEstimate": 7500,
+   "priceTwdNote": "約 NT$13，印尼超商、超市 2026 年定價。175g 大包約 Rp 17,500，促銷更低",
    "reason": "印尼在地超熱門木薯片品牌，硬脆帶微微甜辣層次，Balado 印尼經典紅辣味最賣座。",
    "tips": "紅袋白字 Qtela 標示 RASA BALADO；IG 實測點名三種口味都很好吃、調味剛好（藍標原味、紅標 Balado、棕標 BBQ）",
    "warning": "",
@@ -842,7 +865,8 @@
    "image": "images/qtela-balado.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "原味最單純；烤肉口味先看成分。"
+   "packNote": "原味最單純；烤肉口味先看成分。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "roma-malkist",
@@ -857,16 +881,17 @@
     "老婆 IG 截圖(tm_travel)"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（平價量販包）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "配咖啡、紅茶剛剛好",
+   "priceDisplay": "約 Rp 10,200（7,900–12,570）／90–105g",
+   "priceIdrEstimate": 10200,
+   "priceTwdNote": "約 NT$18，印尼超商、超市 2026 年定價",
    "reason": "印尼蘇打餅長年市占龍頭，厚脆餅乾體抹上濃郁雙層巧克力與椰香糖霜，甜而不空虛。",
    "tips": "白棕橫式包裝＋紅色 Roma 橢圓標；IG 旅遊帳號 tm_travel 超市掃貨影片點名「這個超好吃」",
    "warning": "",
    "wifePick": true,
    "channelType": "supermarket",
    "image": "images/roma-malkist.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "nola-choco-chips",
@@ -903,16 +928,17 @@
     "Dina 部落格(Pepito)"
    ],
    "channel": "Pepito / 各大超市",
-   "priceDisplay": "依現場標價（平價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "Dina 建議先嚐鮮即可",
+   "priceDisplay": "約 Rp 9,600（7,500–9,900）／72g",
+   "priceIdrEstimate": 9600,
+   "priceTwdNote": "約 NT$17，印尼超商、超市 2026 年定價。12 月底 Indomaret 促銷 Rp 6,900",
    "reason": "部落格分享在 Pepito 超市購得的人氣巧克力豆餅乾，酥脆帶可可豆口感，適合在 Villa 當下午茶配咖啡。",
    "tips": "紅袋包裝 Classic Chocolate",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/good-time-cookies.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "pop-mie",
@@ -926,9 +952,9 @@
     "實測影片推薦"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "台灣網購參考約 NT$12–22/杯（當地更低）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "Villa 宵夜神器，免找餐具",
+   "priceDisplay": "約 Rp 5,800（5,600–5,800）／杯",
+   "priceIdrEstimate": 5800,
+   "priceTwdNote": "約 NT$10，印尼超商、超市 2026 年定價。台灣約 NT$12–22",
    "reason": "影片評價比袋裝 Indomie 更適合旅遊現吃，杯內直接附折疊叉子，熱水沖開就是一碗香濃熱宵夜。",
    "tips": "辣味炒麵、雞肉洋蔥、青檸雞湯人氣最高",
    "warning": "如欲帶回台灣，請逐包確認成分無肉塊以符海關檢疫",
@@ -937,7 +963,8 @@
    "image": "images/pop-mie.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "indomie-mi-goreng",
@@ -951,9 +978,9 @@
     "印尼國民代表"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "依現場標價（銅板價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "印尼最經典伴手禮級炒麵",
+   "priceDisplay": "約 Rp 3,200（3,100–3,300）／包",
+   "priceIdrEstimate": 3200,
+   "priceTwdNote": "約 NT$6，印尼超商、超市 2026 年定價",
    "reason": "全世界最有名的印尼泡麵，當地超市口味比台灣齊全許多（如仁當牛肉、沙嗲等特殊口味）。",
    "tips": "台灣已買得到原味，去印尼推薦挑限定口味",
    "warning": "帶回台留意肉類成分檢疫規定",
@@ -962,7 +989,8 @@
    "image": "images/indomie-mi-goreng.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。"
+   "packNote": "泡麵可以帶；調味包有肉塊、肉乾的不要帶。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "abc-sambal",
@@ -977,9 +1005,9 @@
     "pj20120619"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（平價調味料）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "餐桌靈魂辣醬",
+   "priceDisplay": "約 Rp 18,500（18,500–19,800）／335ml",
+   "priceIdrEstimate": 18500,
+   "priceTwdNote": "約 NT$33，印尼超商、超市 2026 年定價。促銷約 Rp 15,000",
    "reason": "辣椒、蒜頭、醋與糖黃金比例調製，配炒飯、炒麵、炸物或烤肉都對味；愛吃辣的廚藝控必看。",
    "tips": "另有小容量擠壓瓶或小包款更方便攜帶",
    "warning": "玻璃瓶＋液體屬托運品項，務必防撞防漏打包",
@@ -988,7 +1016,8 @@
    "image": "images/abc-sambal.webp",
    "perishable": false,
    "pack": "checked",
-   "packNote": "玻璃瓶，用衣服包好。"
+   "packNote": "玻璃瓶，用衣服包好。",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "kou-cuisine-jam",
@@ -1003,9 +1032,9 @@
     "Kenalice"
    ],
    "channel": "烏布專賣店 / 精選超市",
-   "priceDisplay": "依現場標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "精緻手工玻璃罐送禮佳品",
+   "priceDisplay": "約 Rp 40,000（30,000–50,000）／110ml",
+   "priceIdrEstimate": 40000,
+   "priceTwdNote": "約 NT$72，峇里島價格。舊資料（2017 年左右），現在可能更貴",
    "reason": "無防腐劑天然手作果醬，果肉飽滿質地濃稠，「焦糖牛奶」與「蘋果肉桂」是最多人點的招牌口味。",
    "tips": "烏布市區逛街可留意專賣店順路購入",
    "warning": "玻璃罐且屬凝膠液體，務必托運並做好防撞",
@@ -1014,7 +1043,8 @@
    "image": "images/kou-cuisine-jam.webp",
    "perishable": false,
    "pack": "checked",
-   "packNote": "玻璃罐，用衣服包好。"
+   "packNote": "玻璃罐，用衣服包好。",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "teh-botol-sosro",
@@ -1028,9 +1058,9 @@
     "印尼國民即飲茶"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "依現場標價（銅板價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "冰鎮現喝解膩神器",
+   "priceDisplay": "約 Rp 7,500（7,200–9,500）／450ml",
+   "priceIdrEstimate": 7500,
+   "priceTwdNote": "約 NT$13，印尼網購價。超商促銷 Rp 6,250",
    "reason": "印尼即飲茶市占冠軍！茉莉花香帶清爽甜度，配烤豬肋排、沙嗲或髒鴨飯剛剛好。",
    "tips": "亦有減糖版（Less Sugar）可選",
    "warning": "",
@@ -1038,7 +1068,8 @@
    "channelType": "supermarket",
    "image": "images/teh-botol-sosro.webp",
    "perishable": false,
-   "pack": "here"
+   "pack": "here",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "cap-badak",
@@ -1052,9 +1083,9 @@
     "YouTube 導遊實測"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "依現場標價（平價鋁罐）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "當地人從小喝到大的清熱水",
+   "priceDisplay": "約 Rp 7,000（5,800–7,800）／320ml",
+   "priceIdrEstimate": 7000,
+   "priceTwdNote": "約 NT$13，印尼網購價",
    "reason": "影片中當地導遊力推！覺得熱氣重、快感冒或玩累時喝一罐，推薦芭樂、荔枝或橘子水果風味最順口。",
    "tips": "認明罐身顯著大犀牛圖騰",
    "warning": "",
@@ -1062,7 +1093,8 @@
    "channelType": "supermarket",
    "image": "images/cap-badak.webp",
    "perishable": false,
-   "pack": "here"
+   "pack": "here",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "you-c1000",
@@ -1076,9 +1108,9 @@
     "Kenalice 導遊推薦"
    ],
    "channel": "各超商 / 超市",
-   "priceDisplay": "依現場標價（平價玻璃瓶）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "旅途補充維他命 C",
+   "priceDisplay": "約 Rp 7,900（7,700–7,900）／140ml",
+   "priceIdrEstimate": 7900,
+   "priceTwdNote": "約 NT$14，印尼超商、超市 2026 年定價",
    "reason": "熱帶氣候流汗後喝一瓶冰鎮酸甜微氣泡維他命 C，清爽解渴又能補充電力。",
    "tips": "橘子與檸檬最受歡迎，現買現喝免扛回台",
    "warning": "",
@@ -1086,7 +1118,8 @@
    "channelType": "supermarket",
    "image": "images/you-c1000.webp",
    "perishable": false,
-   "pack": "here"
+   "pack": "here",
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "good-day-capp",
@@ -1100,16 +1133,17 @@
     "印尼超商熱銷款"
    ],
    "channel": "各大超市 / 便利商店",
-   "priceDisplay": "依現場標價（平價袋裝/盒裝）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "自帶獨立小包可可粒",
+   "priceDisplay": "約 Rp 25,200／10 包裝",
+   "priceIdrEstimate": 25200,
+   "priceTwdNote": "約 NT$45，印尼超商、超市 2026 年定價。促銷約 Rp 20,700",
    "reason": "沖泡後可撒上附贈的可可脆粒，口感甜香有層次，特別適合喜歡風味拿鐵的朋友。",
    "tips": "盒裝或大袋裝送人都方便",
    "warning": "",
    "wifePick": false,
    "channelType": "supermarket",
    "image": "images/good-day-capp.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼超商、超市 2026 年定價"
   },
   {
    "id": "freshcare-press-relax",
@@ -1149,14 +1183,15 @@
    "wifePick": true,
    "channelType": "specialty_or_large",
    "channel": "大型超市 / 伴手禮店（一般小超商較少見）",
-   "priceDisplay": "依現場標價為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "500g 大份量生蝦餅（需油炸／氣炸）",
+   "priceDisplay": "約 Rp 166,000（148,850–185,000）／500g",
+   "priceIdrEstimate": 166000,
+   "priceTwdNote": "約 NT$297，印尼網購價",
    "reason": "老婆影片截圖指定「蝦餅一定要買這個牌子」！印尼老字號高蝦味傳統蝦餅，Istimewa 為特級款。",
    "tips": "這是「未油炸生蝦餅」，帶回台灣後需自行油炸或氣炸才會膨脹酥脆",
    "warning": "屬乾燥加工水產品（不含陸生肉類），自用入境台灣通常限量 6kg 以下，請保留完整包裝與成分標示備查",
    "image": "images/ny-siok-shrimp-crackers.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "pie-susu-asli-enaaak",
@@ -1172,15 +1207,16 @@
    "wifePick": true,
    "channelType": "non_supermarket",
    "channel": "官方專賣門市（非一般超市／超商）",
-   "priceDisplay": "依官方門市盒裝標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "與 Pie Susu Dhian 為不同品牌",
+   "priceDisplay": "約 Rp 35,000（34,500–43,700）／10 入盒",
+   "priceIdrEstimate": 35000,
+   "priceTwdNote": "約 NT$63，峇里島價格。單顆約 Rp 3,500",
    "reason": "老婆影片截圖指定！標榜 Pie Susu 創始老店（Sejak Tahun 1989），堅持每日手工新鮮製作，塔皮薄酥、奶蛋香濃。",
    "tips": "主要在直營門市販售（建議行程後段購買或請司機順路繞去）",
    "warning": "常溫效期短（約 3–5 天，冷藏 7–10 天），最後 1–2 天再買並手提上機防壓碎",
    "image": "images/pie-susu-asli-enaaak.webp",
    "perishable": true,
-   "pack": "hand"
+   "pack": "hand",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "teh-cap-botol-slawi",
@@ -1265,15 +1301,16 @@
    "wifePick": true,
    "channelType": "non_supermarket",
    "channel": "傳統糕餅店 / 伴手禮專賣店 / 機場（非一般超商）",
-   "priceDisplay": "依店家品牌與尺寸標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "節慶代表傳統甜點",
+   "priceDisplay": "約 Rp 95,000／10×10cm 小的，起價",
+   "priceIdrEstimate": 95000,
+   "priceTwdNote": "約 NT$170，峇里島價格。18×18cm 整個約 Rp 350,000–540,000",
    "reason": "老婆截圖（WaySim 特選）推薦！印尼節慶不可或缺的傳統層疊蛋糕，奶香與香料味濃郁綿密。",
    "tips": "部分大型超市烘焙區或機場伴手禮店也有販售，記得先確認保存期限",
    "warning": "常溫保存約 3 日（冷藏約 7 日），建議最後 1–2 天再購入回台",
    "image": "images/lapis-legit-cake.webp",
    "perishable": false,
-   "pack": "hand"
+   "pack": "hand",
+   "priceBasis": "峇里島價格"
   },
   {
    "id": "qtela-tempe-chips",
@@ -1336,16 +1373,17 @@
    "wifePick": true,
    "channelType": "supermarket",
    "channel": "峇里島各大超市 / Indomaret",
-   "priceDisplay": "依現場標價（台灣進口賣場參考約 NT$50–55）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "與綠色木薯脆片同品牌不同款（紫袋芋頭片）",
+   "priceDisplay": "約 Rp 14,500（11,999–15,500）／68g",
+   "priceIdrEstimate": 14500,
+   "priceTwdNote": "約 NT$26，印尼網購價。台灣約 NT$50–55",
    "reason": "老婆截圖中與原味木薯片並列展示的紫色包裝款！以印尼芋頭製成波浪脆片，搭配辣味青檸葉（Pedas Daun Jeruk）調味，香氣很有南洋層次。",
    "tips": "認明紫色愛心袋身＋Keripik Talas 字樣；另常見烤牛肉（Sapi Panggang）口味",
    "warning": "袋裝蓬鬆易壓碎，建議裝箱緩衝或當地直接開吃",
    "image": "images/kusuka-talas.webp",
    "perishable": false,
    "pack": "look",
-   "packNote": "青檸葉口味最單純；烤牛肉口味先看成分。"
+   "packNote": "青檸葉口味最單純；烤牛肉口味先看成分。",
+   "priceBasis": "印尼網購價"
   },
   {
    "id": "munchys-lexus-chocolate",
@@ -1507,9 +1545,9 @@
    "wifePick": true,
    "channelType": "specialty_or_large",
    "channel": "大型伴手禮店 / 超市零食區（非一般小超商常見）",
-   "priceDisplay": "依現場標價為準",
+   "priceDisplay": "查不到價格，看現場標價",
    "priceIdrEstimate": null,
-   "priceTwdNote": "Threads 網友激推「買了 8 包還覺得不夠」",
+   "priceTwdNote": "",
    "reason": "老婆 Threads 截圖（2026/4 yingfang_lin）激推「蝦餅！！爆炸好吃！買了 8 包帶回來還覺得不夠」；屬條狀酥脆蝦餅棒（Stick Udang），比大片蝦餅更好入口。（註：截圖標籤品牌未能完全辨識，示意圖為印尼同類長條蝦餅參考）",
    "tips": "在伴手禮店或大型超市認明透明袋身＋酒紅色長標籤「Stick Udang」；另外記得確認是熟食即開即吃還是生餅需油炸",
    "warning": "屬加工水產品（確認不含陸生肉類），帶回台保留完整包裝與成分標示備查",
@@ -1534,7 +1572,7 @@
    "channel": "Secret Garden 專賣店 / ICON Bali / Secret Garden Village / Watsons（非一般超市）",
    "priceDisplay": "100ml 約 Rp 502,400（2026/12 Watsons Coastal Breeze 參考價）",
    "priceIdrEstimate": 502400,
-   "priceTwdNote": "折合約 NT$899（50ml 與不同系列價格較低，以現場為準）",
+   "priceTwdNote": "折合約 NT$899；50ml 約 Rp 398,000（NT$712）",
    "reason": "老婆 IG 香氛保養攻略點名！2016 年創立於峇里島的在地質感香氛品牌，融合島嶼植物花果調，米白紙盒包裝極適合送禮或自留。",
    "tips": "長谷 Secret Garden House 與烏布門市都可試香（一般超商買不到）",
    "warning": "香水含酒精且玻璃瓶易碎，100ml 款建議託運並防撞打包",
@@ -1557,16 +1595,17 @@
    "wifePick": true,
    "channelType": "non_supermarket",
    "channel": "Republic of Soap 專賣店（Denpasar）/ 官網 / Shopee（非一般超市）",
-   "priceDisplay": "依店內款式與容量標示為準",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "GMP／BPOM／Halal 認證峇里島手工品牌",
+   "priceDisplay": "約 Rp 65,000（65,000–85,000）／手工皂 125g",
+   "priceIdrEstimate": 65000,
+   "priceTwdNote": "約 NT$116，品牌官網價。助曬油 100ml Rp 150,000",
    "reason": "老婆 IG 香氛保養攻略點名！峇里島在地手工小批製作，主打有機友善成分；手工皂與 Beach 系列 Tanning Oil 助曬油（SPF15 100ml）都是熱門單品。",
    "tips": "門市位於 Jl. Gn. Tangkuban Perahu No.305（Denpasar，週日公休，週六只開到 17:00）",
    "warning": "助曬油為液體玻璃瓶，注意防漏與防摔；一般超商無販售",
    "image": "images/republic-of-soap.webp",
    "perishable": false,
    "pack": "checked",
-   "packNote": "助曬油放托運，手工皂可以手提。"
+   "packNote": "助曬油放托運，手工皂可以手提。",
+   "priceBasis": "品牌官網價"
   },
   {
    "id": "ibu-bumi-bars",
@@ -1630,14 +1669,15 @@
    "wifePick": true,
    "channelType": "non_supermarket",
    "channel": "烏布市集 / 手工藝品店 / 伴手禮店（非一般超市）",
-   "priceDisplay": "依包裝與店鋪標價（平價親民，市集可適度議價）",
-   "priceIdrEstimate": null,
-   "priceTwdNote": "輕巧好塞行李，極具峇里島渡假香氣",
+   "priceDisplay": "約 Rp 35,000／14 支",
+   "priceIdrEstimate": 35000,
+   "priceTwdNote": "約 NT$63，印尼網購價。25 支約 Rp 60,000；市集可以殺價",
    "reason": "老婆 IG 香氛保養攻略點名！充滿南洋療癒氣息的傳統線香，適合放在居家或工作室轉換氛圍。",
    "tips": "推薦雞蛋花（Frangipani）、檀香（Sandalwood）、黃玉蘭（Champaka）香調；可與烏布市集逛街行程一起挑",
    "warning": "注意乾燥防折斷；紙盒裝輕巧不占重，建議放進密封袋避免沾染衣物味道",
    "image": "images/bali-incense-sticks.webp",
-   "perishable": false
+   "perishable": false,
+   "priceBasis": "印尼網購價"
   }
  ],
  "avoidList": [
