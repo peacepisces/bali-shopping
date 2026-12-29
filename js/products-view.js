@@ -90,7 +90,7 @@ export function updateTierCounts(root, state) {
   root.querySelectorAll('[data-filter="tier"]').forEach((b) => { b.querySelector("b").textContent = state.products.filter((p) => tierOk(b.dataset.value, p, state.list)).length; });
 }
 
-export function detailSheet(p, state) {
+export function detailSheet(p, state, ids = []) {
   const { list, stores } = state;
   const bought = !!list.bought[p.id];
   const wanted = isWanted(p, list);
@@ -107,7 +107,14 @@ export function detailSheet(p, state) {
     <h3>怎麼認</h3><p>${esc(p.tips)}</p><h3>為什麼推薦</h3><p>${esc(p.reason)}</p>
     <h3>哪裡買</h3><p class="muted">${esc(p.channel)}</p>${sure ? `<p><b>確定有賣</b></p><ul>${sure}</ul>` : ""}${maybe ? `<p><b>可能有賣</b></p><ul>${maybe}</ul>` : ""}${sure || maybe ? "" : "<p>行程附近沒有找到固定販售的店。</p>"}
     <h3>帶回台灣</h3><p>${packOf(p)}${p.packNote ? `<br><span class="muted">${esc(p.packNote)}</span>` : ""}</p>
-    <h3>推薦來源</h3><p class="muted">${esc(p.sources.join("、"))}</p>`;
+    <h3>推薦來源</h3><p class="muted">${esc(p.sources.join("、"))}</p>${stepHtml(ids, p.id)}`;
+}
+
+// 面板最下面的上一個、下一個
+function stepHtml(ids, id) {
+  const i = ids.indexOf(id);
+  if (i < 0 || ids.length < 2) return "";
+  return `<div class="step"><button type="button" class="btn" data-action="prev" ${i ? "" : "disabled"}>‹ 上一個</button><span>${i + 1} / ${ids.length}</span><button type="button" class="btn" data-action="next" ${i < ids.length - 1 ? "" : "disabled"}>下一個 ›</button></div>`;
 }
 
 const countText = ({ products, list }) => `想買 ${products.filter((p) => isWanted(p, list)).length} 項、已買到 ${Object.keys(list.bought).length} 項、備註 ${Object.keys(list.note).length} 則`;

@@ -102,6 +102,38 @@ function openSheet(html) {
   history.pushState({ sheet: true }, "");
   $(".sheet-x").focus({ preventScroll: true });
 }
+// 上一個、下一個照打開時畫面上的順序；中途改勾選也不會跳號
+let around = [];
+let current = null;
+let moved = false; // 看過別的商品，關掉時清單要停在最後那一項
+function openProduct(id) {
+  around = [...new Set([...view.querySelectorAll("[data-product]")].map((r) => r.dataset.product))];
+  current = id;
+  moved = false;
+  openSheet(() => detailSheet(state.products.find((p) => p.id === current), state, around));
+}
+function step(by) {
+  const id = around[around.indexOf(current) + by];
+  if (!id) return;
+  current = id;
+  $("#sheetBody").innerHTML = sheetHtml();
+  $(".sheet-box").scrollTop = 0;
+  moved = true;
+}
+// 在圖片上左右滑也能換；從螢幕邊緣開始的是手機的返回手勢，不處理
+let swipe = null;
+sheet.addEventListener("touchstart", (e) => {
+  const { clientX: x, clientY: y } = e.touches[0];
+  swipe = e.touches.length === 1 && e.target.closest(".photo") && x > 24 && x < innerWidth - 24 ? { x, y } : null;
+}, { passive: true });
+sheet.addEventListener("touchend", (e) => {
+  if (!swipe) return;
+  const dx = e.changedTouches[0].clientX - swipe.x;
+  const dy = e.changedTouches[0].clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+}, { passive: true });
+sheet.addEventListener("touchcancel", () => { swipe = null; });
 // 從「更多」進來時換掉內容就好，按返回一樣是關掉面板
 function openHome() {
   const html = () => homeSheet(state);
@@ -116,6 +148,12 @@ function hideSheet() {
   sheet.classList.remove("open");
   document.body.classList.remove("locked");
   if (sheet.contains(document.activeElement)) document.activeElement.blur();
+  const row = moved && view.querySelector(`[data-product="${current}"]`);
+  if (row) {
+    opener = row.querySelector('[data-action="detail"]');
+    requestAnimationFrame(() => row.isConnected && row.scrollIntoView({ block: "center" })); // 等瀏覽器還原捲動位置之後
+  }
+  moved = false;
   if (opener?.isConnected) opener.focus({ preventScroll: true });
   showNext();
 }
@@ -188,13 +226,15 @@ document.addEventListener("click", (e) => {
   const id = d.id || el.closest("[data-product]")?.dataset.product;
   const qty = state.list.want[id] || 0;
   ({
-    detail: () => { const p = state.products.find((x) => x.id === id); openSheet(() => detailSheet(p, state)); if (e.target.closest("[data-note]")) { $("#note").focus(); $("#note").scrollIntoView({ block: "center" }); } },
+    detail: () => { openProduct(id); if (e.target.closest("[data-note]")) { $("#note").focus(); $("#note").scrollIntoView({ block: "center" }); } },
     bought: () => actions.setBought(id, !state.list.bought[id]),
     want: () => actions.toggleWant(id),
     plus: () => actions.setQty(id, (qty || 1) + 1),
     less: () => actions.setQty(id, Math.max(1, (qty || 1) - 1)),
     "to-filters": () => scrollTo({ top: 0, behavior: "smooth" }),
     more: () => openSheet(() => moreSheet(state)),
+    prev: () => step(-1),
+    next: () => step(1),
     "home-check": openHome,
     close: closeSheet,
     locate,
@@ -237,7 +277,16 @@ function checkDay() {
   state.folds = {};
   if (state.tab === "nearby" && state.stores.length) renderList(view, state);
 }
-addEventListener("scroll", () => { $("#top").hidden = scrollY < 900; }, { passive: true });
+// 往下看時不出現，往上滑才出現，停兩秒就收起來，免得擋住清單
+let lastY = 0;
+let topTimer;
+addEventListener("scroll", () => {
+  const up = scrollY < lastY;
+  lastY = scrollY;
+  $("#top").hidden = !up || scrollY < 900;
+  clearTimeout(topTimer);
+  topTimer = setTimeout(() => { $("#top").hidden = true; }, 2000);
+}, { passive: true });
 document.addEventListener("visibilitychange", checkDay);
 addEventListener("pageshow", checkDay);
 

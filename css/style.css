@@ -105,7 +105,7 @@ main{max-width:680px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)
 .see{margin-left:auto;flex:none;font-size:14px;color:var(--palm);text-decoration:underline}
 .stop-note{margin:0 0 8px 40px}
 .fold{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin-bottom:8px;border-top:1px solid var(--border);font-size:16px;font-weight:800;text-align:left}
-#top{position:fixed;left:12px;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);z-index:1250;padding:0 14px;border-radius:22px;background:var(--palm);color:#fff;font-size:15px;font-weight:700;box-shadow:0 2px 8px #0005}
+#top{position:fixed;left:12px;bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);z-index:1250;width:44px;border-radius:22px;background:var(--palm);color:#fff;font-size:20px;font-weight:700;box-shadow:0 2px 8px #0005}
 #top[hidden]{display:none}
 #nearList h3{font-size:18px;margin:16px 0 8px}
 #nearList h3 .muted,#nearList h4 .muted{font-weight:400;margin-left:8px}
@@ -170,3 +170,8 @@ main{max-width:680px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)
 .check[aria-pressed=true] i{background:var(--palm);border-color:var(--palm);color:#fff}
 .check small{display:block;font-size:14px;color:var(--muted)}
 #homeRules a{display:inline-block;padding:11px 0;color:var(--palm);font-weight:700}
+.step{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:8px;margin:18px -16px calc(-20px - env(safe-area-inset-bottom));padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border)}
+.step .btn{flex:1}
+.step span{flex:none;min-width:64px;text-align:center;font-weight:700;color:var(--muted)}
+.step .btn:disabled{opacity:.35;cursor:default}
+.photo{touch-action:pan-y pinch-zoom}
