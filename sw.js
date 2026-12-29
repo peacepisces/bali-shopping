@@ -31,7 +31,15 @@ function noStore(res) {
 
 let slowUntil = 0; // 訊號差時只等一次，接下來半分鐘直接用存好的版本
 
-async function networkFirst(request) {
+// 先用了舊資料，新的晚到而且內容不同時，通知畫面換掉
+async function tellIfNew(fresh, saved) {
+  const res = await fresh;
+  if (!res.ok || (await res.text()) === (await saved.text())) return;
+  for (const page of await self.clients.matchAll({ type: "window" })) page.postMessage("new-data");
+}
+
+async function networkFirst(e) {
+  const { request } = e;
   const cache = await caches.open(CACHE);
   const saved = await cache.match(request, { ignoreSearch: true });
   const fresh = fetch(request.url, { cache: "no-cache" }).then(async (res) => {
@@ -40,12 +48,13 @@ async function networkFirst(request) {
   });
   if (!saved) return fresh;
   fresh.catch(() => {});
-  if (Date.now() < slowUntil) return noStore(saved);
+  const late = () => { if (request.url.includes("/data/")) e.waitUntil(tellIfNew(fresh.then((r) => r.clone()), saved.clone()).catch(() => {})); return noStore(saved); };
+  if (Date.now() < slowUntil) return late();
   const slow = new Promise((resolve) => setTimeout(resolve, 3000, "slow"));
   try {
     const res = await Promise.race([fresh, slow]);
-    if (res === "slow") slowUntil = Date.now() + 30000;
-    else if (res.ok) return noStore(res);
+    if (res === "slow") { slowUntil = Date.now() + 30000; return late(); }
+    if (res.ok) return noStore(res);
   } catch { /* 沒有網路 */ }
   return noStore(saved);
 }
@@ -62,5 +71,5 @@ async function cacheFirst(request) {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
-  e.respondWith(url.pathname.endsWith(".webp") ? cacheFirst(e.request) : networkFirst(e.request));
+  e.respondWith(url.pathname.endsWith(".webp") ? cacheFirst(e.request) : networkFirst(e));
 });

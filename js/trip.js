@@ -1,4 +1,4 @@
-export const VERSION = "v1.8"; // 要和 CHANGELOG.md 最上面那一版相同
+export const VERSION = "v1.9"; // 要和 CHANGELOG.md 最上面那一版相同
 // slots：可以逛街的地區與大約時段，用來判斷店有沒有開
 // stops：當天路線。at 是公開景點的座標；stores 是順路的店；picks 是幾選一的候選；spots 是這一站本身
 // meal 是吃飯，不算進順序的號碼

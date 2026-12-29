@@ -115,7 +115,9 @@ function hideSheet() {
   sheetHtml = null;
   sheet.classList.remove("open");
   document.body.classList.remove("locked");
+  if (sheet.contains(document.activeElement)) document.activeElement.blur();
   if (opener?.isConnected) opener.focus({ preventScroll: true });
+  showNext();
 }
 const closeSheet = () => sheetHtml && history.back();
 addEventListener("popstate", hideSheet);
@@ -239,13 +241,51 @@ addEventListener("scroll", () => { $("#top").hidden = scrollY < 900; }, { passiv
 document.addEventListener("visibilitychange", checkDay);
 addEventListener("pageshow", checkDay);
 
+const fetchData = async () => {
+  const texts = await Promise.all(["data/products.json", "data/stores.json", "data/places.json"].map(async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.text(); }));
+  return { key: texts.join(""), parts: texts.map((t) => JSON.parse(t)) };
+};
+let shown = ""; // 畫面上用的是哪一份資料
+let next = null; // 晚到的新資料，等使用者打完字、關掉面板再換
+function useData({ key, parts: [data, stores, places] }) {
+  if (!shown) state.rate = data.meta.defaultIdrToTwd;
+  shown = key;
+  Object.assign(state, { products: data.products, avoidList: data.avoidList, stores, places });
+}
+function showNext() {
+  if (!next || sheetHtml || document.activeElement?.matches("input,select,textarea")) return;
+  const first = !shown;
+  const y = scrollY;
+  useData(next);
+  next = null;
+  if (first || state.tab === "products") render();
+  else (state.tab === "pocket" ? renderPocketList : renderList)(view, state);
+  scrollTo(0, y);
+  toast("商品清單已更新");
+}
+async function checkData() {
+  try {
+    const got = await fetchData();
+    if (got.key !== shown) { next = got; showNext(); }
+  } catch { /* 沒有網路，繼續用現在的 */ }
+}
+document.addEventListener("focusout", () => setTimeout(showNext));
+
+let loaded;
+const ready = new Promise((resolve) => { loaded = resolve; });
+const worker = navigator.serviceWorker;
+if (worker) {
+  worker.addEventListener("message", (e) => e.data === "new-data" && ready.then(checkData));
+  if (worker.controller) worker.addEventListener("controllerchange", () => ready.then(checkData)); // 網站剛更新完
+}
+
 try {
-  const [data, stores, places] = await Promise.all(["data/products.json", "data/stores.json", "data/places.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
-  Object.assign(state, { products: data.products, avoidList: data.avoidList, rate: data.meta.defaultIdrToTwd, stores, places });
+  useData(await fetchData());
   render();
   receiveList();
 } catch {
   view.innerHTML = '<p class="empty">資料載入失敗。請確認網路後重新整理。</p>';
 }
 document.body.dataset.ready = "1";
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+loaded();
+worker?.register("sw.js").catch(() => {});
